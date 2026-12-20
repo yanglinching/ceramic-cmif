@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" role="img" aria-label="汝窑天青釉瓶">
+  <defs>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8ece5"/>
+      <stop offset=".48" stop-color="#9fc9bd"/>
+      <stop offset="1" stop-color="#6ca5a0"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".32" cy=".28" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".62"/>
+      <stop offset=".42" stop-color="#effaf5" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#356f72" stop-opacity=".15"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="210" cy="548" rx="105" ry="18" fill="#365c65" opacity=".16"/>
+  <path d="M154 110c4 17 12 27 12 42 0 26-15 45-45 70-34 29-40 78-28 145 13 71 51 161 117 161s104-90 117-161c12-67 6-116-28-145-30-25-45-44-45-70 0-15 8-25 12-42z" fill="url(#glaze)" stroke="#3d7678" stroke-width="5"/>
+  <path d="M151 104c17 11 101 15 118 0-13-19-105-19-118 0z" fill="#85b7ae" stroke="#3d7678" stroke-width="5"/>
+  <path d="M210 113c-38 0-65 27-70 68-10 73 8 171 59 224 15 16 19 19 24 19" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="10" stroke-linecap="round"/>
+  <path d="M89 252c24 15 45 23 61 23M331 252c-24 15-45 23-61 23" fill="none" stroke="#3b7477" stroke-opacity=".58" stroke-width="4" stroke-linecap="round"/>
+  <path d="M88 388c50 14 81 15 122 15s72-1 122-15" fill="none" stroke="#356c70" stroke-opacity=".42" stroke-width="4"/>
+  <ellipse cx="170" cy="290" rx="76" ry="128" fill="url(#shine)"/>
+</svg>

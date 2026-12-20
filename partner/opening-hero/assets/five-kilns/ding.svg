@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" role="img" aria-label="定窑白釉刻花梅瓶">
+  <defs>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset=".5" stop-color="#efe5cc"/>
+      <stop offset="1" stop-color="#bca783"/>
+    </linearGradient>
+    <clipPath id="body">
+      <path d="M163 79c16 18 25 30 25 54 0 31-12 55-35 76-31 28-48 67-48 113 0 72 34 185 105 185s105-113 105-185c0-46-17-85-48-113-23-21-35-45-35-76 0-24 9-36 25-54z"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="210" cy="545" rx="103" ry="17" fill="#51412a" opacity=".16"/>
+  <path d="M163 79c16 18 25 30 25 54 0 31-12 55-35 76-31 28-48 67-48 113 0 72 34 185 105 185s105-113 105-185c0-46-17-85-48-113-23-21-35-45-35-76 0-24 9-36 25-54z" fill="url(#glaze)" stroke="#8f7958" stroke-width="5"/>
+  <path d="M161 76c18 9 80 11 98 0l6-17c-23-10-87-8-110 0z" fill="#9a805b" stroke="#695338" stroke-width="5"/>
+  <g clip-path="url(#body)" fill="none" stroke="#9d845f" stroke-width="5" opacity=".52">
+    <path d="M133 171c38 49 117 49 155 0" stroke-width="7"/>
+    <path d="M101 252c65 39 152 39 218 0" stroke-width="6"/>
+    <path d="M75 315c85 40 185 40 270 0"/>
+    <path d="M68 379c91 39 193 39 284 0"/>
+    <path d="M79 445c85 36 179 36 264 0"/>
+    <path d="M112 499c65 24 132 24 197 0"/>
+    <path d="M143 191c31 16 101 17 134 0"/>
+  </g>
+  <path d="M121 189c-20 40-32 92-20 149 8 38 26 83 46 122" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="12" stroke-linecap="round"/>
+</svg>

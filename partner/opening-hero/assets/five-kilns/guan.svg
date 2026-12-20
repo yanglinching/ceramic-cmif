@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" role="img" aria-label="官窑粉青釉瓶">
+  <defs>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3ece6"/>
+      <stop offset=".45" stop-color="#b9cdbf"/>
+      <stop offset="1" stop-color="#7e9c8d"/>
+    </linearGradient>
+    <clipPath id="body">
+      <path d="M176 80c10 19 14 34 14 55 0 39-12 65-46 88-45 31-58 72-47 133 13 73 47 174 113 174s100-101 113-174c11-61-2-102-47-133-34-23-46-49-46-88 0-21 4-36 14-55z"/>
+    </clipPath>
+    <pattern id="crackle" width="48" height="58" patternUnits="userSpaceOnUse">
+      <path d="M4 8l20 15-9 22M24 23l19-6M9 53l9-22M35 48l9 10M0 34l8-11" fill="none" stroke="#425950" stroke-width="2.2" opacity=".46"/>
+    </pattern>
+  </defs>
+  <ellipse cx="210" cy="544" rx="94" ry="16" fill="#324f49" opacity=".16"/>
+  <path d="M176 80c10 19 14 34 14 55 0 39-12 65-46 88-45 31-58 72-47 133 13 73 47 174 113 174s100-101 113-174c11-61-2-102-47-133-34-23-46-49-46-88 0-21 4-36 14-55z" fill="url(#glaze)" stroke="#506e62" stroke-width="5"/>
+  <path d="M174 80h72l8-20h-88z" fill="#c4d5cc" stroke="#506e62" stroke-width="5"/>
+  <g clip-path="url(#body)"><rect x="62" y="102" width="296" height="450" fill="url(#crackle)"/></g>
+  <path d="M153 161c-9 36-33 60-59 97-32 46-34 113-10 199" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="12" stroke-linecap="round"/>
+  <path d="M102 212c31 15 69 21 108 21s77-6 108-21" fill="none" stroke="#536f64" stroke-opacity=".45" stroke-width="4"/>
+</svg>

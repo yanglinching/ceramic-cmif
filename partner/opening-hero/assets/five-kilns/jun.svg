@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" role="img" aria-label="钧窑窑变釉出戟尊">
+  <defs>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8bb9c1"/>
+      <stop offset=".48" stop-color="#8194b0"/>
+      <stop offset="1" stop-color="#5a6688"/>
+    </linearGradient>
+    <radialGradient id="splash" cx=".58" cy=".6" r=".5">
+      <stop offset="0" stop-color="#9d4d7c" stop-opacity=".86"/>
+      <stop offset=".54" stop-color="#915b87" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#876b95" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="body">
+      <path d="M128 83h164l-16 42-15 34 26 55-40 20 25 58-25 63 32 111c7 25-60 54-107 54s-114-29-107-54l32-111-25-63 25-58-40-20 26-55-15-34z"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="210" cy="545" rx="106" ry="18" fill="#3a4058" opacity=".17"/>
+  <path d="M128 83h164l-16 42-15 34 26 55-40 20 25 58-25 63 32 111c7 25-60 54-107 54s-114-29-107-54l32-111-25-63 25-58-40-20 26-55-15-34z" fill="url(#glaze)" stroke="#4c5b7e" stroke-width="5"/>
+  <g clip-path="url(#body)">
+    <ellipse cx="259" cy="352" rx="143" ry="197" fill="url(#splash)"/>
+    <ellipse cx="148" cy="443" rx="105" ry="119" fill="#c4dfd7" opacity=".24"/>
+    <path d="M107 225h206M98 284h224M82 364h256M84 451h252" fill="none" stroke="#3e506f" stroke-opacity=".46" stroke-width="5"/>
+  </g>
+  <path d="M128 83h164" fill="none" stroke="#d5e3dd" stroke-opacity=".7" stroke-width="7"/>
+  <path d="M143 124c-22 42-27 80-18 119M127 286c25 11 54 17 83 17M131 449c44 20 114 23 163 2" fill="none" stroke="#d8ece4" stroke-opacity=".38" stroke-width="8" stroke-linecap="round"/>
+</svg>
