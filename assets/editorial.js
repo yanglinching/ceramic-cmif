@@ -1021,7 +1021,7 @@
             <a class="case-card" href="case.html?id=${encodeURIComponent(item.id)}" draggable="false" aria-label="${escapeHTML(item.title)}，进入案例说明">
               <div class="case-card-visual" style="--dim-color:${primary.color}">
                 <span class="case-slide-number">${pad2(index + 1)}</span>
-                <img src="assets/cases/centered/case-${item.id}.webp" alt="${escapeHTML(item.title)}" draggable="false" ${cycle === 1 && index < 5 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+                <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/cases/centered/case-${item.id}.webp" alt="${escapeHTML(item.title)}" draggable="false" ${cycle === 1 && index < 5 ? 'fetchpriority="high"' : 'loading="lazy"'}>
                 <span class="case-slide-dim">${escapeHTML(primary.name)}</span>
               </div>
               <div class="case-card-copy">
@@ -2041,7 +2041,7 @@
           ["工艺", matrixRows[row]],
           ["矩阵位置", `${pad2(number)} / 16`]
         ],
-        image: `assets/poster-final/surface/details/matrix-${pad2(number)}.webp`,
+        image: `https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/details/matrix-${pad2(number)}.webp`,
         alt: `百工成纹原图局部：${matrixColumns[column]}${matrixRows[row]}`
       };
     });
@@ -2054,7 +2054,7 @@
         copy: "瓶身从泥料与模具的初步成形开始。海报把刻花、印花、激光雕刻与喷砂放在同一阶段的两侧：左侧偏向手工压印与纹样落实，右侧转向激光与颗粒喷射形成的精密肌理。",
         tags: ["胚体成形", "刻花 · 印花", "激光雕刻 · 喷砂"],
         facts: [["阶段", "01 / 04"], ["工艺节点", "4 项"], ["加工路径", "手工 / 精密"]],
-        image: "assets/poster-final/surface/details/craft-stage-01.webp",
+        image: "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/details/craft-stage-01.webp",
         alt: "一器千层原图局部：胚体成形阶段 01",
         x: 71.07,
         y: 13.94
@@ -2066,7 +2066,7 @@
         copy: "覆层决定釉料或薄膜如何附着到坯体表面。左侧浸釉与浇釉依靠釉浆包裹器身，右侧自动喷釉与 PVD 镀膜则把覆层控制推进到喷涂与真空镀膜层面。",
         tags: ["覆层工艺", "浸釉 · 浇釉", "自动喷釉 · PVD"],
         facts: [["阶段", "02 / 04"], ["工艺节点", "4 项"], ["加工路径", "手工 / 自动"]],
-        image: "assets/poster-final/surface/details/craft-stage-02.webp",
+        image: "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/details/craft-stage-02.webp",
         alt: "一器千层原图局部：覆层工艺阶段 02",
         x: 82.78,
         y: 36.34
@@ -2078,7 +2078,7 @@
         copy: "纹样装饰把色彩与图案落实到釉面。青花、粉彩代表两类手绘传统，数码喷墨与丝网印刷则对应可复制的现代图像转移方式。",
         tags: ["纹样装饰", "青花 · 粉彩", "数码喷墨 · 丝印"],
         facts: [["阶段", "03 / 04"], ["工艺节点", "4 项"], ["加工路径", "手绘 / 复制"]],
-        image: "assets/poster-final/surface/details/craft-stage-03.webp",
+        image: "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/details/craft-stage-03.webp",
         alt: "一器千层原图局部：纹样装饰阶段 03",
         x: 82.97,
         y: 60.02
@@ -2090,7 +2090,7 @@
         copy: "表面精整处理成器最后的触感与光泽。左侧手工打磨、磨光保留逐处修整的手工判断，右侧金刚石磨削与机械抛光以磨料与设备获得更稳定的平整度和反射效果。",
         tags: ["表面精整", "手工打磨 · 磨光", "磨削 · 机械抛光"],
         facts: [["阶段", "04 / 04"], ["工艺节点", "4 项"], ["加工路径", "手工 / 机械"]],
-        image: "assets/poster-final/surface/details/craft-stage-04.webp",
+        image: "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/details/craft-stage-04.webp",
         alt: "一器千层原图局部：表面精整阶段 04",
         x: 73.45,
         y: 79.74
@@ -2122,7 +2122,7 @@
       copy,
       tags,
       facts: [["所在阶段", tags[0]], ["工艺名称", title]],
-      image: `assets/poster-final/surface/details/craft-${id}.webp`,
+      image: `https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/details/craft-${id}.webp`,
       alt: `一器千层原图局部：${title}`,
       x,
       y
@@ -2150,7 +2150,7 @@
       value: glazeValues[index],
       color: glazeColors[index],
       facts: [["占比", `${glazeValues[index].toFixed(1)}%`], ["图例序号", `${pad2(index + 1)} / 06`]],
-      image: "assets/poster-final/surface/glaze-ring.webp",
+      image: "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/glaze-ring.webp",
       alt: `制釉原料构成原始圆环图，高亮${title}`
     }));
 
@@ -2191,7 +2191,7 @@
         ["十项占比", `${share.toFixed(1)}%`],
         ["排序", `${pad2(index + 1)} / 10`]
       ],
-      image: "assets/poster-final/surface/energy-bars.webp",
+      image: "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp",
       alt: `陶瓷工序耗电原始柱状图，高亮${title}`
     }));
 

@@ -35,7 +35,7 @@
   const caseById = new Map(DATA.cases.map((item) => [item.id, item]));
   const wideCaseIds = new Set(["04", "20", "27", "28", "30", "31", "32", "33", "43", "44", "45"]);
 
-  const caseImage = (id) => `assets/cases/case-${id}.png`;
+  const caseImage = (id) => `https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/cases/case-${id}.png`;
   const eraLabel = (era) => (era === "ancient" ? "古代对照" : "现代");
 
   function renderWorkCard(item, options = {}) {
