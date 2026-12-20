@@ -18,6 +18,351 @@
   const MUSIC_VOLUME = 0.34;
   const MUSIC_PREFERENCE_KEY = "ceramic-cmfj-music-preference";
   const MUSIC_TIME_KEY = "ceramic-cmfj-music-time";
+  const fineHoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  const ceramicTooltip = (() => {
+    let root = null;
+    let eyebrow = null;
+    let title = null;
+    let meta = null;
+    let note = null;
+    let frame = 0;
+    let pointer = null;
+
+    function ensure() {
+      if (root) return root;
+      root = document.createElement("div");
+      root.id = "ceramicMotionTooltip";
+      root.className = "motion-tooltip";
+      root.setAttribute("role", "tooltip");
+      root.setAttribute("aria-hidden", "true");
+      root.innerHTML =
+        '<span class="motion-tooltip-eyebrow"></span><strong class="motion-tooltip-title"></strong><span class="motion-tooltip-meta"></span><span class="motion-tooltip-note"></span>';
+      document.body.append(root);
+      eyebrow = $(".motion-tooltip-eyebrow", root);
+      title = $(".motion-tooltip-title", root);
+      meta = $(".motion-tooltip-meta", root);
+      note = $(".motion-tooltip-note", root);
+      return root;
+    }
+
+    function place(x, y) {
+      if (!root) return;
+      const width = root.offsetWidth;
+      const height = root.offsetHeight;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const gap = 12;
+      let left = x + gap;
+      let top = y + 14;
+      if (left + width > viewportWidth - 10) left = x - width - gap;
+      if (top + height > viewportHeight - 10) top = y - height - 14;
+      left = clamp(left, 10, Math.max(10, viewportWidth - width - 10));
+      top = clamp(top, 10, Math.max(10, viewportHeight - height - 10));
+      root.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
+    }
+
+    function show(data, x, y) {
+      if (!data) return;
+      ensure();
+      eyebrow.textContent = data.eyebrow || "陶瓷 CMF";
+      title.textContent = data.title || "";
+      meta.textContent = data.meta || "";
+      note.textContent = data.note || "";
+      eyebrow.hidden = !data.eyebrow;
+      meta.hidden = !data.meta;
+      note.hidden = !data.note;
+      root.classList.add("is-visible");
+      root.setAttribute("aria-hidden", "false");
+      place(x, y);
+    }
+
+    function move(x, y) {
+      if (!root || !root.classList.contains("is-visible")) return;
+      pointer = { x, y };
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        if (pointer) place(pointer.x, pointer.y);
+      });
+    }
+
+    function hide() {
+      if (!root) return;
+      root.classList.remove("is-visible");
+      root.setAttribute("aria-hidden", "true");
+      pointer = null;
+    }
+
+    function isVisible() {
+      return Boolean(root && root.classList.contains("is-visible"));
+    }
+
+    return { show, move, hide, isVisible };
+  })();
+
+  function createPlateFocusLayer(frame, source) {
+    if (!frame || !source) return null;
+    let layer = $(".plate-focus-layer", frame);
+    if (!layer) {
+      layer = document.createElement("span");
+      layer.className = "plate-focus-layer";
+      layer.setAttribute("aria-hidden", "true");
+      const image = frame.querySelector(":scope > img");
+      frame.insertBefore(layer, image ? image.nextSibling : frame.firstChild);
+    }
+    layer.style.backgroundImage = `url("${source}")`;
+    return layer;
+  }
+
+  function createPreviewController(config) {
+    const {
+      host,
+      items,
+      getKey = (item) => item.dataset.key || item.getAttribute("data-key") || "",
+      baseKey = null,
+      onChange,
+      onCommit,
+      getTooltip,
+      keyboard = true,
+      clearOnOutside = true
+    } = config;
+    if (!host || !items.length) return null;
+
+    const itemSet = new Set(items);
+    let previewKey = null;
+    let lockedKey = null;
+    let lastPointerType = "mouse";
+    let touchPreviewKey = null;
+    let touchPreviewAt = 0;
+
+    const keyOf = (item) => String(getKey(item) ?? "");
+    const itemFromEvent = (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return null;
+      const direct = target.closest("[data-preview-item]");
+      if (direct && itemSet.has(direct)) return direct;
+      for (const item of items) {
+        if (item === target || item.contains(target)) return item;
+      }
+      return null;
+    };
+    const activeKey = () => (previewKey !== null ? previewKey : lockedKey !== null ? lockedKey : baseKey);
+    const inspecting = () => previewKey !== null || lockedKey !== null;
+
+    function showTooltipFor(item, x, y) {
+      if (!item || !getTooltip) return;
+      const data = getTooltip(item);
+      if (data) ceramicTooltip.show(data, x, y);
+    }
+
+    function showTooltipAtItem(item) {
+      if (!item) return;
+      const rect = item.getBoundingClientRect();
+      showTooltipFor(item, rect.left + rect.width * 0.58, rect.top + rect.height * 0.42);
+    }
+
+    function render(meta = {}) {
+      const active = activeKey();
+      const isInspecting = inspecting();
+      host.dataset.previewKey = previewKey ?? "";
+      host.dataset.lockedKey = lockedKey ?? "";
+      host.classList.toggle("is-inspecting", isInspecting);
+      host.classList.toggle("is-locked", lockedKey !== null);
+      items.forEach((item) => {
+        const key = keyOf(item);
+        const activeItem = key === active;
+        item.classList.toggle("is-active", activeItem);
+        item.classList.toggle("is-dimmed", active !== null && key !== active);
+        item.classList.toggle("is-preview-target", previewKey !== null && key === previewKey);
+        item.classList.toggle("is-locked", lockedKey !== null && key === lockedKey);
+        if (item.hasAttribute("aria-pressed")) item.setAttribute("aria-pressed", activeItem ? "true" : "false");
+      });
+      if (onChange) {
+        onChange(active, {
+          previewKey,
+          lockedKey,
+          inspecting: isInspecting,
+          ...meta
+        });
+      }
+    }
+
+    function setPreview(key, item, point) {
+      previewKey = key;
+      render({ source: "preview" });
+      if (point) showTooltipFor(item, point.x, point.y);
+      else showTooltipAtItem(item);
+    }
+
+    function clearPreview() {
+      if (previewKey === null) return;
+      previewKey = null;
+      touchPreviewKey = null;
+      ceramicTooltip.hide();
+      render({ source: "leave" });
+    }
+
+    function clearAll(source = "clear") {
+      const hadState = previewKey !== null || lockedKey !== null;
+      previewKey = null;
+      lockedKey = null;
+      touchPreviewKey = null;
+      ceramicTooltip.hide();
+      if (hadState) render({ source });
+    }
+
+    function commit(item, event) {
+      const key = keyOf(item);
+      const wasLocked = lockedKey === key;
+      previewKey = null;
+      touchPreviewKey = null;
+      lockedKey = wasLocked ? null : key;
+      render({ source: wasLocked ? "unlock" : "lock" });
+      if (lockedKey === key) {
+        if (event && Number.isFinite(event.clientX)) {
+          showTooltipFor(item, event.clientX, event.clientY);
+        } else {
+          showTooltipAtItem(item);
+        }
+        if (onCommit) onCommit(key, item, { locked: true, event });
+      } else {
+        ceramicTooltip.hide();
+        if (onCommit) onCommit(key, item, { locked: false, event });
+      }
+    }
+
+    host.addEventListener("pointerover", (event) => {
+      if (!fineHoverQuery.matches || event.pointerType === "touch" || event.pointerType === "pen") return;
+      const item = itemFromEvent(event);
+      if (!item) return;
+      const relatedItem = event.relatedTarget instanceof Element ? itemFromEvent({ target: event.relatedTarget }) : null;
+      if (relatedItem === item) return;
+      setPreview(keyOf(item), item, { x: event.clientX, y: event.clientY });
+    });
+
+    host.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || event.pointerType === "pen") return;
+      const item = itemFromEvent(event);
+      if (item && ceramicTooltip.isVisible()) ceramicTooltip.move(event.clientX, event.clientY);
+    });
+
+    host.addEventListener("pointerout", (event) => {
+      if (!fineHoverQuery.matches || event.pointerType === "touch" || event.pointerType === "pen") return;
+      const item = itemFromEvent(event);
+      if (!item) return;
+      const relatedItem = event.relatedTarget instanceof Element ? itemFromEvent({ target: event.relatedTarget }) : null;
+      if (relatedItem === item) return;
+      if (previewKey === keyOf(item)) clearPreview();
+    });
+
+    host.addEventListener("pointerleave", (event) => {
+      if (!fineHoverQuery.matches || event.pointerType === "touch" || event.pointerType === "pen") return;
+      clearPreview();
+    });
+
+    host.addEventListener("pointerdown", (event) => {
+      lastPointerType = event.pointerType || "mouse";
+    });
+
+    host.addEventListener("focusin", (event) => {
+      const item = event.target === host ? null : itemFromEvent(event);
+      if (!item) return;
+      const key = keyOf(item);
+      if (previewKey !== key) {
+        previewKey = key;
+        render({ source: "focus" });
+      }
+      if (!host.matches(":hover")) showTooltipAtItem(item);
+    });
+
+    host.addEventListener("focusout", (event) => {
+      const relatedItem = event.relatedTarget instanceof Element ? itemFromEvent({ target: event.relatedTarget }) : null;
+      if (relatedItem) return;
+      clearPreview();
+    });
+
+    host.addEventListener("click", (event) => {
+      const item = itemFromEvent(event);
+      if (!item) return;
+      const key = keyOf(item);
+      const touchLike = lastPointerType === "touch" || lastPointerType === "pen";
+      if (touchLike) {
+        const now = performance.now();
+        const armed = touchPreviewKey === key && now - touchPreviewAt < 2600;
+        if (!armed) {
+          touchPreviewKey = key;
+          touchPreviewAt = now;
+          setPreview(key, item, { x: event.clientX, y: event.clientY });
+          return;
+        }
+        touchPreviewKey = null;
+      }
+      commit(item, event);
+    });
+
+    if (keyboard) {
+      host.addEventListener("keydown", (event) => {
+        const item = itemFromEvent(event);
+        if (!item) return;
+        const key = keyOf(item);
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          lastPointerType = "keyboard";
+          commit(item, null);
+          return;
+        }
+        let nextIndex = null;
+        const index = items.indexOf(item);
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % items.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + items.length) % items.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = items.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const next = items[nextIndex];
+        next.focus();
+        previewKey = keyOf(next);
+        render({ source: "keyboard" });
+        showTooltipAtItem(next);
+      });
+    }
+
+    if (clearOnOutside) {
+      document.addEventListener("pointerdown", (event) => {
+        if (host.contains(event.target)) return;
+        if (event.target instanceof Element && event.target.closest(".motion-tooltip, .modal, .modal-backdrop, [role='dialog']")) return;
+        if (previewKey === null && lockedKey === null) return;
+        previewKey = null;
+        lockedKey = null;
+        touchPreviewKey = null;
+        ceramicTooltip.hide();
+        render({ source: "outside" });
+      });
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.body.classList.contains("modal-open") || document.body.classList.contains("menu-open")) return;
+      if (previewKey === null && lockedKey === null) return;
+      event.preventDefault();
+      clearAll("escape");
+    });
+
+    render({ source: "init" });
+    return {
+      render,
+      clear: clearAll,
+      setPreview,
+      getActiveKey: activeKey,
+      getPreviewKey: () => previewKey,
+      getLockedKey: () => lockedKey,
+      isInspecting: inspecting,
+      itemFromEvent
+    };
+  }
 
   function init() {
     initHeader();
@@ -600,6 +945,7 @@
     const frame = $("#partnerFrame", screen);
     const loading = $("#partnerLoading", screen);
     const tabs = $$("[data-partner-jump]", screen);
+    const tabBar = $(".partner-tabs", screen);
     if (!frame) return;
 
     const source = frame.dataset.src;
@@ -608,6 +954,7 @@
     let syncFrame = 0;
     let pendingTarget = null;
     let frameWindow = null;
+    let currentPartnerTab = "s1";
 
     function normalizeTarget(target) {
       return target === "s7" || target === "s12" ? target : "s1";
@@ -623,11 +970,18 @@
 
     function setActiveTab(target) {
       const current = normalizeTarget(target);
+      currentPartnerTab = current;
+      let activeButton = null;
       tabs.forEach((button) => {
         const active = button.dataset.partnerJump === current;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", active ? "true" : "false");
+        if (active) activeButton = button;
       });
+      if (tabBar && activeButton && activeButton.offsetWidth) {
+        tabBar.style.setProperty("--tab-x", `${activeButton.offsetLeft}px`);
+        tabBar.style.setProperty("--tab-w", `${activeButton.offsetWidth}px`);
+      }
     }
 
     function syncTabFromPartner() {
@@ -636,6 +990,11 @@
       try {
         const doc = frameWindow.document;
         const y = frameWindow.scrollY || doc.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(
+          1,
+          doc.documentElement.scrollHeight - (frameWindow.innerHeight || window.innerHeight)
+        );
+        screen.style.setProperty("--partner-progress", clamp(y / maxScroll, 0, 1).toFixed(4));
         screen.classList.toggle("has-progress", y > 120);
         const probe = y + frameWindow.innerHeight * 0.42;
         const anchors = ["s1", "s7", "s12"]
@@ -704,9 +1063,13 @@
     function syncPartnerState() {
       const active = pager.getActiveId() === "partner-showcase";
       screen.classList.toggle("is-engaged", active);
-      if (!active) return;
+      if (!active) {
+        if (ready) postToPartner({ type: "ceramic-partner-active", active: false });
+        return;
+      }
       ensureFrameLoaded();
       if (!ready) return;
+      postToPartner({ type: "ceramic-partner-active", active: true });
       if (pendingTarget) {
         postToPartner({ type: "ceramic-partner-jump", id: pendingTarget });
         setActiveTab(pendingTarget);
@@ -744,6 +1107,7 @@
     });
 
     window.addEventListener("ceramic:storychange", syncPartnerState);
+    window.addEventListener("resize", () => setActiveTab(currentPartnerTab));
     syncPartnerState();
   }
 
@@ -784,6 +1148,7 @@
       scroller.addEventListener("scroll", queueProgress, { passive: true });
       window.addEventListener("resize", queueProgress);
       scroller.addEventListener("keydown", (event) => {
+        if (event.target instanceof Element && event.target.closest(".poster-card-link")) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
         event.preventDefault();
@@ -794,6 +1159,25 @@
           block: "nearest",
           inline: "start"
         });
+      });
+
+      createPreviewController({
+        host: scroller,
+        items: cards,
+        getKey: (card) => String(cards.indexOf(card)),
+        keyboard: false,
+        getTooltip(card) {
+          const number = $(".poster-card-number", card)?.textContent?.trim() || "";
+          const title = $(".poster-card-title", card)?.textContent?.trim() || "";
+          const meta = $(".poster-card-desc", card)?.textContent?.trim() || "";
+          const note = $(".poster-card-action", card)?.textContent?.trim() || "";
+          return {
+            eyebrow: `五张终稿 · ${number}`,
+            title,
+            meta,
+            note
+          };
+        }
       });
 
       updateProgress();
@@ -1540,6 +1924,7 @@
     const nodes = $$(".tree-node[data-tree-node]");
     const panel = $("#treePanel");
     if (!nodes.length || !panel) return;
+    const layout = $("#treeLayout") || nodes[0].closest(".tree-layout");
     const kicker = $("#treePanelKicker");
     const copy = $("#treePanelCopy");
     const keywords = $("#treePanelKeywords");
@@ -1676,11 +2061,6 @@
     function select(key) {
       const content = contentFor(key);
       const activeKey = content === overview ? "" : key;
-      nodes.forEach((node) => {
-        const active = node.dataset.treeNode === activeKey;
-        node.classList.toggle("is-active", active);
-        node.setAttribute("aria-pressed", active ? "true" : "false");
-      });
       kicker.textContent = content.kicker;
       copy.textContent = content.copy;
       keywords.innerHTML = content.keywords.map((keyword) => `<span>${escapeHTML(keyword)}</span>`).join("");
@@ -1690,14 +2070,109 @@
       panel.setAttribute("aria-label", `${content.label}说明`);
     }
 
-    nodes.forEach((node) => {
-      node.addEventListener("click", () => select(node.dataset.treeNode));
-      node.addEventListener("focus", () => select(node.dataset.treeNode));
-      node.addEventListener("pointerenter", () => {
-        if (window.matchMedia("(hover: hover)").matches) select(node.dataset.treeNode);
-      });
+    let guideSvg = null;
+    let guidePath = null;
+    let guideDot = null;
+    let activeTreeKey = "";
+
+    function ensureGuide() {
+      if (guideSvg || !layout) return;
+      const svgNS = "http://www.w3.org/2000/svg";
+      guideSvg = document.createElementNS(svgNS, "svg");
+      guideSvg.setAttribute("class", "tree-guide");
+      guideSvg.setAttribute("aria-hidden", "true");
+      guideSvg.setAttribute("focusable", "false");
+      guidePath = document.createElementNS(svgNS, "path");
+      guidePath.setAttribute("class", "tree-guide-line");
+      guideDot = document.createElementNS(svgNS, "circle");
+      guideDot.setAttribute("class", "tree-guide-dot");
+      guideDot.setAttribute("r", "3.5");
+      guideSvg.append(guidePath, guideDot);
+      layout.append(guideSvg);
+    }
+
+    function syncTreeGuide(key = activeTreeKey) {
+      activeTreeKey = key || "";
+      ensureGuide();
+      if (!guideSvg || !layout || !activeTreeKey) {
+        if (guideSvg) guideSvg.classList.remove("is-visible");
+        return;
+      }
+      const node = nodes.find((entry) => entry.dataset.treeNode === activeTreeKey);
+      if (!node) {
+        guideSvg.classList.remove("is-visible");
+        return;
+      }
+      const layoutRect = layout.getBoundingClientRect();
+      const nodeRect = node.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      if (!layoutRect.width || !layoutRect.height || !nodeRect.width || !panelRect.width) {
+        guideSvg.classList.remove("is-visible");
+        return;
+      }
+      guideSvg.setAttribute("viewBox", `0 0 ${layoutRect.width.toFixed(2)} ${layoutRect.height.toFixed(2)}`);
+
+      let x1 = nodeRect.right - layoutRect.left - 2;
+      let y1 = nodeRect.top + nodeRect.height * 0.5 - layoutRect.top;
+      let x2 = panelRect.left - layoutRect.left + 1;
+      let y2 = clamp(y1, panelRect.top - layoutRect.top + 42, panelRect.bottom - layoutRect.top - 42);
+      let pathData = "";
+
+      if (x2 > x1 + 18) {
+        const bend = Math.max(24, (x2 - x1) * 0.48);
+        pathData = `M ${x1.toFixed(2)} ${y1.toFixed(2)} C ${(x1 + bend).toFixed(2)} ${y1.toFixed(2)}, ${(x2 - bend).toFixed(2)} ${y2.toFixed(2)}, ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+      } else {
+        x1 = nodeRect.left + nodeRect.width * 0.5 - layoutRect.left;
+        y1 = nodeRect.bottom - layoutRect.top - 2;
+        x2 = clamp(x1, panelRect.left - layoutRect.left + 24, panelRect.right - layoutRect.left - 24);
+        y2 = panelRect.top - layoutRect.top + 1;
+        const bend = Math.max(20, (y2 - y1) * 0.48);
+        pathData = `M ${x1.toFixed(2)} ${y1.toFixed(2)} C ${x1.toFixed(2)} ${(y1 + bend).toFixed(2)}, ${x2.toFixed(2)} ${(y2 - bend).toFixed(2)}, ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+      }
+
+      guidePath.setAttribute("d", pathData);
+      guideDot.setAttribute("cx", x2.toFixed(2));
+      guideDot.setAttribute("cy", y2.toFixed(2));
+      const length = guidePath.getTotalLength();
+      guidePath.style.setProperty("--guide-length", `${length.toFixed(2)}px`);
+      guideSvg.classList.add("is-visible");
+      guidePath.classList.remove("is-drawing");
+      void guidePath.getBoundingClientRect();
+      guidePath.classList.add("is-drawing");
+    }
+
+    const controller = createPreviewController({
+      host: layout || nodes[0].parentElement,
+      items: nodes,
+      getKey: (node) => node.dataset.treeNode,
+      baseKey: "",
+      onChange(active) {
+        select(active);
+        syncTreeGuide(active);
+      },
+      getTooltip(node) {
+        const content = contentFor(node.dataset.treeNode);
+        return {
+          eyebrow: content.kicker,
+          title: content.label,
+          meta: content.keywords.join(" · "),
+          note: "点击锁定 · 再点、点空白或 Esc 复位"
+        };
+      }
     });
-    select("");
+
+    if (layout) {
+      window.addEventListener("resize", () => syncTreeGuide());
+      if ("ResizeObserver" in window) {
+        const guideObserver = new ResizeObserver(() => syncTreeGuide());
+        guideObserver.observe(layout);
+        guideObserver.observe(panel);
+      }
+    }
+    window.addEventListener("ceramic:storychange", () => {
+      if (controller) controller.clear("storychange");
+    });
+    requestAnimationFrame(() => syncTreeGuide());
   }
 
   function initStylePlate() {
@@ -1856,33 +2331,37 @@
     hotspots.forEach((hotspot) => {
       const index = Number(hotspot.dataset.styleKey);
       hotspot.setAttribute("aria-pressed", index === 0 ? "true" : "false");
-      hotspot.addEventListener("pointerenter", (event) => {
-        trackGlint(hotspot, event);
-        select(index);
-        pulse(hotspot);
-      });
       hotspot.addEventListener("pointermove", (event) => trackGlint(hotspot, event));
-      hotspot.addEventListener("focus", () => {
-        select(index);
-        if (hotspot.matches(":focus-visible")) pulse(hotspot);
-      });
-      hotspot.addEventListener("click", () => {
-        select(index);
-        pulse(hotspot);
-      });
-      hotspot.addEventListener("keydown", (event) => {
-        let nextIndex = null;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % hotspots.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + hotspots.length) % hotspots.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = hotspots.length - 1;
-        if (nextIndex === null) return;
-        event.preventDefault();
-        event.stopPropagation();
-        select(nextIndex);
-        pulse(hotspots[nextIndex]);
-        hotspots[nextIndex].focus();
-      });
+    });
+
+    createPreviewController({
+      host: frame || figure,
+      items: hotspots,
+      getKey: (hotspot) => hotspot.dataset.styleKey,
+      baseKey: "0",
+      onChange(active, meta) {
+        const index = Number(active);
+        if (!Number.isFinite(index) || !styles[index]) return;
+        select(index, { animate: meta.source !== "init" && meta.source !== "escape" });
+        if (meta.source === "preview" || meta.source === "lock" || meta.source === "keyboard") {
+          pulse(hotspots[index]);
+          const item = styles[index];
+          if (frame) {
+            frame.style.setProperty("--focus-color", item.color);
+          }
+        }
+      },
+      getTooltip(hotspot) {
+        const index = Number(hotspot.dataset.styleKey);
+        const item = styles[index];
+        if (!item) return null;
+        return {
+          eyebrow: `风格偏好 · ${pad2(index + 1)} / 05`,
+          title: `${item.label} ${item.value.toFixed(2)}%`,
+          meta: notes[index] || "保留海报原始报告值。",
+          note: "点击锁定 · 再点、点空白或 Esc 复位"
+        };
+      }
     });
 
     if (figure && frame) {
@@ -1916,6 +2395,7 @@
   function initScorePlate() {
     const hotspots = $$(".row-hotspot[data-score-key]");
     if (!hotspots.length) return;
+    const figure = hotspots[0].closest(".score-figure") || hotspots[0].parentElement;
     const scores = DATA.studies.scores || {};
     const dimensionLabel = $("#scoreDimension");
     const valuesHost = $("#scoreValues");
@@ -1925,11 +2405,6 @@
     function select(key) {
       const item = scores[key];
       if (!item) return;
-      hotspots.forEach((hotspot) => {
-        const active = hotspot.dataset.scoreKey === key;
-        hotspot.classList.toggle("is-active", active);
-        hotspot.setAttribute("aria-pressed", active ? "true" : "false");
-      });
       dimensionLabel.textContent = item.title;
       const numeric = item.rows.map((row) => row.value);
       const diff = Math.max(...numeric) - Math.min(...numeric);
@@ -1946,14 +2421,33 @@
       readout.dataset.selected = key;
     }
 
-    hotspots.forEach((hotspot) => {
-      const key = hotspot.dataset.scoreKey;
-      hotspot.setAttribute("aria-pressed", key === "lightness" ? "true" : "false");
-      hotspot.addEventListener("pointerenter", () => select(key));
-      hotspot.addEventListener("focus", () => select(key));
-      hotspot.addEventListener("click", () => select(key));
+    hotspots.forEach((hotspot) => hotspot.setAttribute("aria-pressed", "false"));
+
+    const controller = createPreviewController({
+      host: figure,
+      items: hotspots,
+      getKey: (hotspot) => hotspot.dataset.scoreKey,
+      baseKey: "lightness",
+      onChange(active) {
+        select(active);
+      },
+      getTooltip(hotspot) {
+        const key = hotspot.dataset.scoreKey;
+        const item = scores[key];
+        if (!item) return null;
+        const numeric = item.rows.map((row) => row.value);
+        const diff = Math.max(...numeric) - Math.min(...numeric);
+        return {
+          eyebrow: "瓷砖外观评分 · 20 名本科生",
+          title: item.title,
+          meta: `${item.rows.map((row) => `${row.label} ${row.value.toFixed(3)}`).join(" · ")} · 分差 ${diff.toFixed(3)}`,
+          note: "点击锁定 · 再点、点空白或 Esc 复位"
+        };
+      }
     });
-    select("lightness");
+    window.addEventListener("ceramic:storychange", () => {
+      if (controller) controller.clear("storychange");
+    });
   }
 
   function initSurfacePlates(lightbox) {
@@ -2304,6 +2798,7 @@
         host,
         panel,
         detailButton,
+        controller: null,
         selected: config.items[0].id,
         select(key, animate = true) {
           const item = config.items.find((entry) => entry.id === key) || config.items[0];
@@ -2330,29 +2825,32 @@
     }
 
     function wireHotspots(host, group) {
-      const targetFromEvent = (event) => (event.target instanceof Element ? event.target.closest("[data-plate-key]") : null);
-      host.addEventListener("pointerover", (event) => {
-        const target = targetFromEvent(event);
-        if (target && host.contains(target)) group.select(target.dataset.plateKey, true);
+      const items = $$("[data-plate-key]", host);
+      if (!items.length) return;
+      items.forEach((item) => {
+        if (!item.hasAttribute("aria-pressed")) item.setAttribute("aria-pressed", "false");
       });
-      host.addEventListener("focusin", (event) => {
-        const target = targetFromEvent(event);
-        if (target && host.contains(target)) group.select(target.dataset.plateKey, true);
-      });
-      host.addEventListener("click", (event) => {
-        const target = targetFromEvent(event);
-        if (!target || !host.contains(target)) return;
-        group.select(target.dataset.plateKey, true);
-        openGroupModal(group, target.dataset.plateKey, target);
-      });
-      host.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter" && event.key !== " ") return;
-        const target = targetFromEvent(event);
-        if (!target || target.tagName === "BUTTON") return;
-        event.preventDefault();
-        event.stopPropagation();
-        group.select(target.dataset.plateKey, true);
-        openGroupModal(group, target.dataset.plateKey, target);
+      group.controller = createPreviewController({
+        host,
+        items,
+        getKey: (item) => item.dataset.plateKey,
+        baseKey: group.items[0].id,
+        onChange(active) {
+          if (active) group.select(active, true);
+        },
+        onCommit(key, item, { locked }) {
+          if (locked) openGroupModal(group, key, item);
+        },
+        getTooltip(item) {
+          const entry = group.items.find((candidate) => candidate.id === item.dataset.plateKey);
+          if (!entry) return null;
+          return {
+            eyebrow: entry.kicker,
+            title: entry.title,
+            meta: entry.tags.join(" · "),
+            note: "点击展开原图局部 · 再点、空白或 Esc 复位"
+          };
+        }
       });
     }
 
@@ -2770,6 +3268,7 @@
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
       if (!lightbox || !lightbox.isOpen()) document.body.classList.remove("modal-open");
+      if (activeGroup && activeGroup.controller) activeGroup.controller.clear("modal-close");
       if (restoreFocus && returnFocus && document.contains(returnFocus)) returnFocus.focus();
     }
 
@@ -2800,6 +3299,11 @@
         event.preventDefault();
         stepModal(event.key === "ArrowRight" ? 1 : -1);
       }
+    });
+    window.addEventListener("ceramic:storychange", () => {
+      groups.forEach((group) => {
+        if (group.controller) group.controller.clear("storychange");
+      });
     });
 
     window.__surfacePlates = {
@@ -2855,6 +3359,7 @@
     const modalRowFocus = $("#modalRowFocus");
     let selectedIndex = 0;
     let lastTrigger = null;
+    let controller = null;
 
     function select(index, updateModal = true) {
       const item = items[index];
@@ -2908,6 +3413,7 @@
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
       if (!lightbox || !lightbox.isOpen()) document.body.classList.remove("modal-open");
+      if (controller) controller.clear("modal-close");
       if (restoreFocus && lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
     }
 
@@ -2934,21 +3440,6 @@
       if (closer) closeSurface(true);
     });
 
-    host.addEventListener("pointerover", (event) => {
-      const hotspot = event.target instanceof Element ? event.target.closest(touchHotspotSelector) : null;
-      if (hotspot) select(Number(hotspot.dataset.touchIndex), true);
-    });
-    host.addEventListener("focusin", (event) => {
-      const hotspot = event.target instanceof Element ? event.target.closest(touchHotspotSelector) : null;
-      if (hotspot) select(Number(hotspot.dataset.touchIndex), true);
-    });
-    host.addEventListener("click", (event) => {
-      const hotspot = event.target instanceof Element ? event.target.closest(touchHotspotSelector) : null;
-      if (!hotspot) return;
-      const index = Number(hotspot.dataset.touchIndex);
-      select(index, true);
-      openSurface(index, hotspot);
-    });
     if (detailButton) detailButton.addEventListener("click", () => openSurface(selectedIndex, detailButton));
 
     window.addEventListener("keydown", (event) => {
@@ -2963,6 +3454,34 @@
     });
 
     select(0, true);
+    controller = createPreviewController({
+      host,
+      items: $$(touchHotspotSelector, host),
+      getKey: (hotspot) => hotspot.dataset.touchIndex,
+      baseKey: "0",
+      onChange(active) {
+        const index = Number(active);
+        if (Number.isFinite(index) && items[index]) select(index, true);
+      },
+      onCommit(key, item, { locked }) {
+        if (locked) openSurface(Number(key), item);
+      },
+      getTooltip(hotspot) {
+        const index = Number(hotspot.dataset.touchIndex);
+        const item = items[index];
+        if (!item) return null;
+        const label = displayName(item.label);
+        return {
+          eyebrow: `展厅触摸行为 · ${pad2(index + 1)} / 06`,
+          title: `${label} ${item.seconds} 秒`,
+          meta: `${item.count} 次 · 占比 ${item.share.toFixed(1)}% · 平均每次 ${(item.seconds / item.count).toFixed(2)} 秒`,
+          note: "点击展开说明 · 再点、点空白或 Esc 复位"
+        };
+      }
+    });
+    window.addEventListener("ceramic:storychange", () => {
+      if (controller) controller.clear("storychange");
+    });
     return { init: () => {} };
   }
 
