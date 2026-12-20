@@ -1,21 +1,43 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script data-asset-fallback>
+(() => {
+  const hosts = [
+    "https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/",
+    "https://cdn.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/",
+    "https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/",
+    "https://yanglinching.github.io/ceramic-cmif/"
+  ];
+  document.addEventListener("error", (event) => {
+    const el = event.target;
+    if (!el || el.nodeType !== 1) return;
+    const attr = el.tagName === "LINK" ? "href" : "src";
+    const value = el.getAttribute(attr);
+    if (!value) return;
+    const current = hosts.findIndex((host) => value.startsWith(host));
+    const retries = Number(el.dataset.assetRetries || 0);
+    if (current < 0 || current >= hosts.length - 1 || retries >= hosts.length - 1) return;
+    el.dataset.assetRetries = String(retries + 1);
+    el.setAttribute(attr, hosts[current + 1] + value.slice(hosts[current].length));
+  }, true);
+})();
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="瓷韵千年陶瓷 CMF 信息可视化：从总体介绍、色彩、材质、表面处理到现代应用，总览五张小组终稿，并继续拆读表面处理篇、现代应用篇与设计过程篇。">
   <meta name="theme-color" content="#eef5ff">
   <title>五张终稿 · 表面处理篇 · 现代应用篇｜瓷韵千年 · 陶瓷 CMF</title>
-  <link rel="icon" href="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/editorial.css">
-  <script src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/data.js" defer></script>
-  <script src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/editorial.js" defer></script>
+  <link rel="icon" href="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/editorial.css">
+  <script src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/data.js" defer></script>
+  <script src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/editorial.js" defer></script>
 </head>
 <body class="page-home" data-page="home">
   <a class="skip-link" href="#poster-overview">跳到主要内容</a>
   <div class="ambient-edge" aria-hidden="true"></div>
   <audio class="site-bgm" id="siteMusic" preload="metadata" loop playsinline aria-hidden="true">
-    <source src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/audio/ceramic-bgm.mp3" type="audio/mpeg">
+    <source src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/audio/ceramic-bgm.mp3" type="audio/mpeg">
   </audio>
 
   <header class="site-header" id="siteHeader">
@@ -82,8 +104,8 @@
 
   <main class="home-deck" id="storyDeck">
     <section class="story-screen poster-summary-screen poster-gateway" id="poster-overview" data-story-section="poster-overview" aria-labelledby="posterOverviewTitle">
-      <div class="screen-decor poster-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
-      <div class="screen-decor poster-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor poster-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor poster-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell poster-summary-shell">
         <header class="poster-summary-heading">
           <div class="poster-summary-title">
@@ -109,7 +131,7 @@
                 <a class="poster-card-link" href="#partner-showcase" data-goto-section="partner-showcase" data-partner-target="s1" aria-label="总体介绍篇终稿，进入组员交互篇总体介绍章节">
                   <span class="poster-card-heading"><span class="poster-card-number">01</span><span class="poster-card-source">组员交互版</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/01-introduction.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="总体介绍篇终稿海报：以七道古法工序为主轴，并附陶瓷成分性能桑基图与雷达图。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/01-introduction.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="总体介绍篇终稿海报：以七道古法工序为主轴，并附陶瓷成分性能桑基图与雷达图。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -123,7 +145,7 @@
                 <a class="poster-card-link" href="#partner-showcase" data-goto-section="partner-showcase" data-partner-target="s7" aria-label="色彩篇终稿，进入组员交互篇色彩章节">
                   <span class="poster-card-heading"><span class="poster-card-number">02</span><span class="poster-card-source">组员交互版</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/02-color.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="色彩篇终稿海报：以十四朝代表器型、历代瓷色图、器物数量气泡图与色彩弦图呈现馆藏瓷色。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/02-color.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="色彩篇终稿海报：以十四朝代表器型、历代瓷色图、器物数量气泡图与色彩弦图呈现馆藏瓷色。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -137,7 +159,7 @@
                 <a class="poster-card-link" href="#partner-showcase" data-goto-section="partner-showcase" data-partner-target="s12" aria-label="材质篇终稿，进入组员交互篇材质章节">
                   <span class="poster-card-heading"><span class="poster-card-number">03</span><span class="poster-card-source">组员交互版</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/03-material.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="材质篇终稿海报：中国陶瓷材质地域分布图、四大原料关联图、烧成关系图与材料表面特征桑基图。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/03-material.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="材质篇终稿海报：中国陶瓷材质地域分布图、四大原料关联图、烧成关系图与材料表面特征桑基图。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -151,7 +173,7 @@
                 <a class="poster-card-link" href="#surface-poster" data-goto-section="surface-poster" aria-label="表面处理篇终稿，进入本站拆读">
                   <span class="poster-card-heading"><span class="poster-card-number">04</span><span class="poster-card-source">站内拆读</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/04-surface.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="表面处理篇终稿海报：一器千层工艺图、百工成纹矩阵、制釉原料构成与陶瓷工序耗电。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/04-surface.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="表面处理篇终稿海报：一器千层工艺图、百工成纹矩阵、制釉原料构成与陶瓷工序耗电。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -165,7 +187,7 @@
                 <a class="poster-card-link" href="#poster" data-goto-section="poster" aria-label="现代应用篇终稿，进入本站拆读">
                   <span class="poster-card-heading"><span class="poster-card-number">05</span><span class="poster-card-source">站内拆读</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/05-application.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="现代应用篇终稿海报：景德镇文创小件风格偏好、陶瓷万象应用图、瓷砖外观评分与展厅触摸行为。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/05-application.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="现代应用篇终稿海报：景德镇文创小件风格偏好、陶瓷万象应用图、瓷砖外观评分与展厅触摸行为。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -211,14 +233,14 @@
     </section>
 
     <section class="story-screen screen-hero surface-hero" id="surface-poster" data-story-section="surface-poster" aria-labelledby="surfacePosterTitle">
-      <div class="screen-decor surface-hero-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor surface-hero-decor-cloud-a" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
-      <div class="screen-decor surface-hero-decor-cloud-b" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
+      <div class="screen-decor surface-hero-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor surface-hero-decor-cloud-a" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor surface-hero-decor-cloud-b" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
       <div class="screen-shell hero-layout surface-hero-layout">
         <div class="hero-copy surface-hero-copy">
           <p class="eyebrow">蓝底终稿 · 表面处理篇</p>
           <h1 class="hero-title-art" id="surfacePosterTitle">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/title-calligraphy-complete.webp" width="3118" height="2019" alt="瓷韵千年">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/title-calligraphy-complete.webp" width="3118" height="2019" alt="瓷韵千年">
           </h1>
           <div class="hero-edition">
             <strong>表面处理篇</strong>
@@ -241,13 +263,13 @@
 
         <figure class="hero-poster surface-hero-poster">
           <div class="poster-sheet surface-poster-sheet" id="surfacePosterSheet">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/surface-poster.webp?v=20261220b" width="2300" height="3256" alt="蓝底表面处理篇终稿海报：瓷韵千年表面处理篇，包含一器千层工艺图、百工成纹四乘四纹理矩阵、制釉原料构成与陶瓷工序耗电。">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/surface-poster.webp?v=20261220b" width="2300" height="3256" alt="蓝底表面处理篇终稿海报：瓷韵千年表面处理篇，包含一器千层工艺图、百工成纹四乘四纹理矩阵、制釉原料构成与陶瓷工序耗电。">
             <button class="poster-hotspot" type="button" data-goto-section="surface-matrix" style="--x:73%;--y:17%" aria-label="拆读海报：百工成纹"><span>百工成纹</span></button>
             <button class="poster-hotspot" type="button" data-goto-section="surface-craft" style="--x:49%;--y:53%" aria-label="拆读海报：一器千层"><span>一器千层</span></button>
             <button class="poster-hotspot" type="button" data-goto-section="surface-glaze" style="--x:85%;--y:44%" aria-label="拆读海报：制釉原料构成"><span>制釉原料</span></button>
             <button class="poster-hotspot" type="button" data-goto-section="surface-energy" style="--x:84%;--y:68%" aria-label="拆读海报：陶瓷工序耗电"><span>工序耗电</span></button>
           </div>
-          <button class="plate-zoom hero-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/surface-poster.webp?v=20261220b" data-zoom-title="表面处理篇 · 蓝底终稿海报" aria-label="放大查看表面处理篇蓝底原海报">
+          <button class="plate-zoom hero-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/surface-poster.webp?v=20261220b" data-zoom-title="表面处理篇 · 蓝底终稿海报" aria-label="放大查看表面处理篇蓝底原海报">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
           </button>
         </figure>
@@ -256,8 +278,8 @@
     </section>
 
     <section class="story-screen screen-surface-craft" id="surface-craft" data-story-section="surface-craft" aria-labelledby="surfaceCraftTitle">
-      <div class="screen-decor surface-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
-      <div class="screen-decor surface-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor surface-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
+      <div class="screen-decor surface-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell surface-shell">
         <header class="chart-heading surface-heading">
           <div>
@@ -270,10 +292,10 @@
         <div class="surface-diagram-layout surface-craft-layout">
           <figure class="surface-original-figure surface-craft-figure">
             <div class="surface-original-frame surface-craft-frame" id="craftFigure">
-              <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/craft-full.webp" width="1400" height="1699" alt="表面处理篇海报原图：一只青花瓷瓶旁依次排开胚体成形、覆层工艺、纹样装饰、表面精整四个阶段，以及刻花、印花、激光雕刻、喷砂、浸釉、浇釉、自动喷釉、PVD 镀膜、青花、粉彩、数码喷墨、丝网印刷、手工打磨、磨光、金刚石磨削、机械抛光十六个工艺图标。">
+              <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/craft-full.webp" width="1400" height="1699" alt="表面处理篇海报原图：一只青花瓷瓶旁依次排开胚体成形、覆层工艺、纹样装饰、表面精整四个阶段，以及刻花、印花、激光雕刻、喷砂、浸釉、浇釉、自动喷釉、PVD 镀膜、青花、粉彩、数码喷墨、丝网印刷、手工打磨、磨光、金刚石磨削、机械抛光十六个工艺图标。">
               <div class="surface-hotspot-layer" id="craftHotspots" role="group" aria-label="一器千层的阶段与工艺图标"></div>
             </div>
-            <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/craft-full.webp" data-zoom-title="一器千层 · 工艺图原版" aria-label="放大查看一器千层工艺原图">
+            <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/craft-full.webp" data-zoom-title="一器千层 · 工艺图原版" aria-label="放大查看一器千层工艺原图">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
             </button>
           </figure>
@@ -300,8 +322,8 @@
     </section>
 
     <section class="story-screen screen-surface-matrix" id="surface-matrix" data-story-section="surface-matrix" aria-labelledby="surfaceMatrixTitle">
-      <div class="screen-decor surface-decor-cloud-alt" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
-      <div class="screen-decor surface-decor-crane-alt" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor surface-decor-cloud-alt" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
+      <div class="screen-decor surface-decor-crane-alt" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell surface-shell">
         <header class="chart-heading surface-heading">
           <div>
@@ -314,10 +336,10 @@
         <div class="surface-diagram-layout surface-matrix-layout">
           <figure class="surface-original-figure surface-matrix-figure">
             <div class="surface-original-frame surface-matrix-frame" id="matrixFigure">
-              <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/matrix-full.webp" width="1600" height="1629" alt="表面处理篇海报原图：百工成纹四乘四纹理矩阵，列为无釉、透明亮釉、青釉、青花，行为素面、刻花、印花、刷浆，共十六格原始陶面纹理。">
+              <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/matrix-full.webp" width="1600" height="1629" alt="表面处理篇海报原图：百工成纹四乘四纹理矩阵，列为无釉、透明亮釉、青釉、青花，行为素面、刻花、印花、刷浆，共十六格原始陶面纹理。">
               <div class="surface-hotspot-layer" id="matrixHotspots" role="group" aria-label="百工成纹四乘四纹理矩阵"></div>
             </div>
-            <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/matrix-full.webp" data-zoom-title="百工成纹 · 四乘四原版" aria-label="放大查看百工成纹原图">
+            <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/matrix-full.webp" data-zoom-title="百工成纹 · 四乘四原版" aria-label="放大查看百工成纹原图">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
             </button>
           </figure>
@@ -344,8 +366,8 @@
     </section>
 
     <section class="story-screen screen-surface-glaze" id="surface-glaze" data-story-section="surface-glaze" aria-labelledby="surfaceGlazeTitle">
-      <div class="screen-decor surface-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
-      <div class="screen-decor surface-decor-peony" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/peony.png" alt=""></div>
+      <div class="screen-decor surface-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor surface-decor-peony" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/peony.png" alt=""></div>
       <div class="screen-shell surface-shell">
         <header class="chart-heading surface-heading">
           <div>
@@ -358,10 +380,10 @@
         <div class="surface-diagram-layout surface-glaze-layout">
           <figure class="surface-original-figure surface-glaze-figure">
             <div class="surface-original-frame surface-glaze-frame" id="glazeFigure">
-              <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/glaze-ring.webp" width="1100" height="1620" alt="表面处理篇海报原图：制釉原料构成圆环图，熔块 40.8%、水 25.4%、长石 7.8%、高岭土 6.5%、黏土 6.3%、其余十项 13.2%。">
+              <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/glaze-ring.webp" width="1100" height="1620" alt="表面处理篇海报原图：制釉原料构成圆环图，熔块 40.8%、水 25.4%、长石 7.8%、高岭土 6.5%、黏土 6.3%、其余十项 13.2%。">
               <svg class="surface-ring-overlay" id="glazeOverlay" viewBox="0 0 1100 1620" role="group" aria-label="制釉原料构成六个扇区"></svg>
             </div>
-            <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/glaze-ring.webp" data-zoom-title="制釉原料构成 · 原始圆环图" aria-label="放大查看制釉原料构成原图">
+            <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/glaze-ring.webp" data-zoom-title="制釉原料构成 · 原始圆环图" aria-label="放大查看制釉原料构成原图">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
             </button>
           </figure>
@@ -392,8 +414,8 @@
     </section>
 
     <section class="story-screen screen-surface-energy" id="surface-energy" data-story-section="surface-energy" aria-labelledby="surfaceEnergyTitle">
-      <div class="screen-decor surface-decor-cloud-alt" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
-      <div class="screen-decor surface-decor-crane-alt" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor surface-decor-cloud-alt" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
+      <div class="screen-decor surface-decor-crane-alt" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell surface-shell">
         <header class="chart-heading surface-heading">
           <div>
@@ -406,10 +428,10 @@
         <div class="surface-diagram-layout surface-energy-layout">
           <figure class="surface-original-figure surface-energy-figure">
             <div class="surface-original-frame surface-energy-frame" id="energyFigure">
-              <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp" width="1150" height="1980" alt="表面处理篇海报原图：陶瓷工序耗电柱状图，单位为 Wh/m²，烧成 1270.8、原料混合 966.0、压制成型 937.3、包装 667.0、喷雾干燥 649.8、定尺加工 563.5、制釉 281.8、施釉 195.5、废物处理 126.5、熔块制备 5.2。">
+              <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp" width="1150" height="1980" alt="表面处理篇海报原图：陶瓷工序耗电柱状图，单位为 Wh/m²，烧成 1270.8、原料混合 966.0、压制成型 937.3、包装 667.0、喷雾干燥 649.8、定尺加工 563.5、制釉 281.8、施釉 195.5、废物处理 126.5、熔块制备 5.2。">
               <div class="surface-hotspot-layer" id="energyHotspots" role="group" aria-label="陶瓷工序耗电十根柱子"></div>
             </div>
-            <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp" data-zoom-title="陶瓷工序耗电 · 原始柱状图" aria-label="放大查看陶瓷工序耗电原图">
+            <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp" data-zoom-title="陶瓷工序耗电 · 原始柱状图" aria-label="放大查看陶瓷工序耗电原图">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
             </button>
           </figure>
@@ -442,20 +464,20 @@
         </div>
         <div class="surface-source-line">
           <span>现代釉面砖案例 · B. Atılgan Türkmen 等，表 3、表 5</span>
-          <button type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp" data-zoom-title="陶瓷工序耗电 · 原始图版与来源">查看原图与来源</button>
+          <button type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/surface/energy-bars.webp" data-zoom-title="陶瓷工序耗电 · 原始图版与来源">查看原图与来源</button>
         </div>
       </div>
     </section>
 
     <section class="story-screen screen-hero" id="poster" data-story-section="poster" aria-labelledby="posterTitle">
-      <div class="screen-decor hero-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor hero-decor-cloud-a" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
-      <div class="screen-decor hero-decor-cloud-b" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
+      <div class="screen-decor hero-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor hero-decor-cloud-a" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor hero-decor-cloud-b" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
       <div class="screen-shell hero-layout">
         <div class="hero-copy">
           <p class="eyebrow">蓝底终稿 · 现代应用篇</p>
           <h1 class="hero-title-art" id="posterTitle">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/title-calligraphy-complete.webp" width="3118" height="2019" alt="瓷韵千年">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/title-calligraphy-complete.webp" width="3118" height="2019" alt="瓷韵千年">
           </h1>
           <div class="hero-edition">
             <strong>现代应用篇</strong>
@@ -478,13 +500,13 @@
 
         <figure class="hero-poster">
           <div class="poster-sheet" id="posterSheet">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" width="2300" height="3257" alt="蓝底应用篇终稿海报：瓷韵千年现代应用篇，包含景德镇文创小件风格偏好、陶瓷万象应用图、瓷砖外观评分与展厅触摸行为。">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" width="2300" height="3257" alt="蓝底应用篇终稿海报：瓷韵千年现代应用篇，包含景德镇文创小件风格偏好、陶瓷万象应用图、瓷砖外观评分与展厅触摸行为。">
             <button class="poster-hotspot" type="button" data-goto-section="style" style="--x:72%;--y:17%" aria-label="拆读海报：风格偏好"><span>风格偏好</span></button>
             <button class="poster-hotspot" type="button" data-goto-section="tree" style="--x:50%;--y:47.5%" aria-label="拆读海报：陶瓷万象应用图"><span>应用主图</span></button>
             <button class="poster-hotspot" type="button" data-goto-section="scores" style="--x:24%;--y:89%" aria-label="拆读海报：瓷砖外观评分"><span>外观评分</span></button>
             <button class="poster-hotspot" type="button" data-goto-section="touch" style="--x:73%;--y:89%" aria-label="拆读海报：展厅触摸行为"><span>触摸行为</span></button>
           </div>
-          <button class="plate-zoom hero-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" data-zoom-title="现代应用篇 · 蓝底终稿海报" aria-label="放大查看蓝底原海报">
+          <button class="plate-zoom hero-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" data-zoom-title="现代应用篇 · 蓝底终稿海报" aria-label="放大查看蓝底原海报">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
           </button>
         </figure>
@@ -493,8 +515,8 @@
     </section>
 
     <section class="story-screen screen-cases" id="cases" data-story-section="cases" aria-labelledby="casesTitle">
-      <div class="screen-decor cases-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
-      <div class="screen-decor cases-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor cases-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
+      <div class="screen-decor cases-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell cases-shell">
         <header class="section-heading cases-heading">
           <div>
@@ -528,8 +550,8 @@
     </section>
 
     <section class="story-screen screen-tree" id="tree" data-story-section="tree" aria-labelledby="treeTitle">
-      <div class="screen-decor tree-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
-      <div class="screen-decor tree-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor tree-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
+      <div class="screen-decor tree-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell tree-shell">
         <h2 class="sr-only" id="treeTitle">陶瓷万象应用图</h2>
         <div class="tree-layout" id="treeLayout">
@@ -555,7 +577,7 @@
               </div>
               <p class="tree-legend-stat"><strong>27</strong><span>件器物与部件串于枝头</span></p>
             </aside>
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/tree-complete.svg" width="1730" height="1350" alt="蓝底海报完整陶瓷万象应用图：中央主干向肌理、素面、彩饰、几何、新构五条感知枝脉，以及生活日用、精密制造两条应用枝展开，枝头串联真实器物与部件图像。">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/tree-complete.svg" width="1730" height="1350" alt="蓝底海报完整陶瓷万象应用图：中央主干向肌理、素面、彩饰、几何、新构五条感知枝脉，以及生活日用、精密制造两条应用枝展开，枝头串联真实器物与部件图像。">
             <button class="tree-node" type="button" data-tree-node="photo-05" data-node-kind="photo" style="--x:36.301%;--y:31.926%;--size:5.873%" aria-label="浮游山影浅褐杯，查看说明" aria-pressed="false"></button>
             <button class="tree-node" type="button" data-tree-node="photo-12" data-node-kind="photo" style="--x:36.532%;--y:19.704%;--size:7.434%" aria-label="棕褐方形器皿组，查看说明" aria-pressed="false"></button>
             <button class="tree-node" type="button" data-tree-node="photo-21" data-node-kind="photo" style="--x:39.711%;--y:9.185%;--size:6.301%" aria-label="留坯抱石杯，查看说明" aria-pressed="false"></button>
@@ -601,8 +623,8 @@
     </section>
 
     <section class="story-screen screen-style" id="style" data-story-section="style" aria-labelledby="styleTitle">
-      <div class="screen-decor style-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
-      <div class="screen-decor style-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor style-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor style-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell chart-shell">
         <header class="chart-heading">
           <div>
@@ -614,14 +636,14 @@
 
         <figure class="plate-figure style-figure">
           <div class="plate-frame">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/style-original.webp" width="2400" height="816" alt="蓝底海报原始气泡图：时尚个性 57.14%、简约 46.43%、复古 35.71%、山水田园 25.00%、其他 3.57%，并标注前四项相邻相差约 10.7 个百分点。">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/style-original.webp" width="2400" height="816" alt="蓝底海报原始气泡图：时尚个性 57.14%、简约 46.43%、复古 35.71%、山水田园 25.00%、其他 3.57%，并标注前四项相邻相差约 10.7 个百分点。">
             <button class="chart-hotspot bubble-hotspot" type="button" data-style-key="0" style="--x:15.375%;--y:57.598%;--w:25%;--h:73.039%" aria-label="时尚个性 57.14%"><span class="bubble-lens" aria-hidden="true"></span><span class="bubble-ripple" aria-hidden="true"></span></button>
             <button class="chart-hotspot bubble-hotspot" type="button" data-style-key="1" style="--x:40.458%;--y:49.449%;--w:22.5%;--h:65.441%" aria-label="简约 46.43%"><span class="bubble-lens" aria-hidden="true"></span><span class="bubble-ripple" aria-hidden="true"></span></button>
             <button class="chart-hotspot bubble-hotspot" type="button" data-style-key="2" style="--x:62.5625%;--y:58.395%;--w:19.8333%;--h:58.3333%" aria-label="复古 35.71%"><span class="bubble-lens" aria-hidden="true"></span><span class="bubble-ripple" aria-hidden="true"></span></button>
             <button class="chart-hotspot bubble-hotspot" type="button" data-style-key="3" style="--x:81.75%;--y:44.058%;--w:16.5%;--h:48.5294%" aria-label="山水田园 25.00%"><span class="bubble-lens" aria-hidden="true"></span><span class="bubble-ripple" aria-hidden="true"></span></button>
             <button class="chart-hotspot bubble-hotspot" type="button" data-style-key="4" style="--x:82.875%;--y:84.681%;--w:6.25%;--h:18.3824%" aria-label="其他 3.57%"><span class="bubble-lens" aria-hidden="true"></span><span class="bubble-ripple" aria-hidden="true"></span></button>
           </div>
-          <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/style-original.webp" data-zoom-title="景德镇文创小件 · 风格偏好原图" aria-label="放大查看风格偏好原图">
+          <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/style-original.webp" data-zoom-title="景德镇文创小件 · 风格偏好原图" aria-label="放大查看风格偏好原图">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
           </button>
         </figure>
@@ -641,8 +663,8 @@
     </section>
 
     <section class="story-screen screen-scores" id="scores" data-story-section="scores" aria-labelledby="scoresTitle">
-      <div class="screen-decor scores-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
-      <div class="screen-decor scores-decor-peony" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/peony.png" alt=""></div>
+      <div class="screen-decor scores-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-d.png" alt=""></div>
+      <div class="screen-decor scores-decor-peony" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/peony.png" alt=""></div>
       <div class="screen-shell chart-shell">
         <header class="chart-heading">
           <div>
@@ -654,12 +676,12 @@
 
         <figure class="plate-figure score-figure">
           <div class="plate-frame">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/scores-original.webp" width="2400" height="991" alt="蓝底海报原始瓷砖外观评分图：明度深3.537、中4.638、浅6.075，分差2.538；色系中性4.342、暖色5.158，分差0.816；图案有图案4.458、无图案5.042，分差0.584。">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/scores-original.webp" width="2400" height="991" alt="蓝底海报原始瓷砖外观评分图：明度深3.537、中4.638、浅6.075，分差2.538；色系中性4.342、暖色5.158，分差0.816；图案有图案4.458、无图案5.042，分差0.584。">
             <button class="chart-hotspot row-hotspot" type="button" data-score-key="lightness" style="--row:0" aria-label="明度评分"></button>
             <button class="chart-hotspot row-hotspot" type="button" data-score-key="hue" style="--row:1" aria-label="色系评分"></button>
             <button class="chart-hotspot row-hotspot" type="button" data-score-key="pattern" style="--row:2" aria-label="图案评分"></button>
           </div>
-          <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/scores-original.webp" data-zoom-title="瓷砖外观特征与偏好评分 · 原始图版" aria-label="放大查看评分原图">
+          <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/scores-original.webp" data-zoom-title="瓷砖外观特征与偏好评分 · 原始图版" aria-label="放大查看评分原图">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
           </button>
         </figure>
@@ -679,8 +701,8 @@
     </section>
 
     <section class="story-screen screen-touch" id="touch" data-story-section="touch" aria-labelledby="touchTitle">
-      <div class="screen-decor touch-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
-      <div class="screen-decor touch-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor touch-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
+      <div class="screen-decor touch-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell chart-shell">
         <header class="chart-heading">
           <div>
@@ -692,10 +714,10 @@
 
         <figure class="plate-figure touch-figure">
           <div class="plate-frame">
-            <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/touch-original.webp" width="2400" height="1014" alt="蓝底海报原始展厅触摸行为图：自然纹理面326秒96次40.4%每次3.40秒；缎面166秒35次20.6%每次4.74秒；哑光面123秒25次15.2%每次4.92秒；亮面81秒18次10.0%每次4.50秒；粗糙面67秒16次8.3%每次4.19秒；抛光面44秒11次5.5%每次4.00秒。">
+            <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/touch-original.webp" width="2400" height="1014" alt="蓝底海报原始展厅触摸行为图：自然纹理面326秒96次40.4%每次3.40秒；缎面166秒35次20.6%每次4.74秒；哑光面123秒25次15.2%每次4.92秒；亮面81秒18次10.0%每次4.50秒；粗糙面67秒16次8.3%每次4.19秒；抛光面44秒11次5.5%每次4.00秒。">
             <div class="touch-hotspots" id="touchHotspots" role="group" aria-label="六类陶瓷饰面"></div>
           </div>
-          <button class="plate-zoom" type="button" data-zoom-src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/touch-original.webp" data-zoom-title="瓷砖展厅中的触摸行为 · 原始图版" aria-label="放大查看触摸行为原图">
+          <button class="plate-zoom" type="button" data-zoom-src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/touch-original.webp" data-zoom-title="瓷砖展厅中的触摸行为 · 原始图版" aria-label="放大查看触摸行为原图">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
           </button>
         </figure>
@@ -721,14 +743,14 @@
 
         <div class="touch-footnote">
           <span>单一展厅 · 5 位建筑专业人士 · 201 次触摸 · 807 秒</span>
-          <span><a href="data.html#touch">完整研究口径</a><i>·</i><a href="atlas.html">继续看图鉴</a><i>·</i><a href="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.jpg?v=20261220b" target="_blank" rel="noopener">蓝底原稿</a></span>
+          <span><a href="data.html#touch">完整研究口径</a><i>·</i><a href="atlas.html">继续看图鉴</a><i>·</i><a href="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.jpg?v=20261220b" target="_blank" rel="noopener">蓝底原稿</a></span>
         </div>
       </div>
     </section>
 
     <section class="story-screen process-screen process-research" id="process-research" data-story-section="process-research" aria-labelledby="processResearchTitle">
-      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
+      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
       <div class="screen-shell process-shell">
         <header class="process-heading">
           <div>
@@ -783,7 +805,7 @@
               </div>
               <p>Chen 等（2023）把瓷砖外观拆成明度、色系与图案三个维度，组合出 12 种刺激图，再让 20 名本科生在 1–9 分主观喜好量表上逐项评分。</p>
               <figure class="research-inline-figure">
-                <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/chen-stimuli-strip.webp" width="960" height="458" loading="lazy" alt="Chen 等 2023 年研究使用的 12 种瓷砖刺激图：由浅、中、深三种明度，中性色与暖色两种色系，以及有图案与无图案组合而成。">
+                <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/chen-stimuli-strip.webp" width="960" height="458" loading="lazy" alt="Chen 等 2023 年研究使用的 12 种瓷砖刺激图：由浅、中、深三种明度，中性色与暖色两种色系，以及有图案与无图案组合而成。">
                 <figcaption><span>12 种刺激</span><span>3 明度 × 2 色系 × 2 图案</span></figcaption>
               </figure>
             </article>
@@ -806,19 +828,19 @@
             <div class="research-viewport">
               <figure class="research-sheet is-active" data-research-sheet="ask">
                 <div class="research-sheet-mat">
-                  <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/paper-style-p129.webp" width="900" height="1272" loading="lazy" alt="Guo 与 Zhao 2018 年论文第 129 页原页，Figure 2 列出时尚个性 57.14%、简约 46.43%、复古 35.71%、山水田园 25.00%、其他 3.57% 的风格偏好比例。">
+                  <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/paper-style-p129.webp" width="900" height="1272" loading="lazy" alt="Guo 与 Zhao 2018 年论文第 129 页原页，Figure 2 列出时尚个性 57.14%、简约 46.43%、复古 35.71%、山水田园 25.00%、其他 3.57% 的风格偏好比例。">
                 </div>
                 <figcaption><span>原页 · Figure 2</span><strong>Guo &amp; Zhao, 2018, p.129</strong><small>DOI 10.2991/icmcs-18.2018.25</small></figcaption>
               </figure>
               <figure class="research-sheet" data-research-sheet="search" hidden>
                 <div class="research-sheet-mat">
-                  <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/paper-chen-stimuli-page.webp" width="760" height="1074" loading="lazy" alt="Chen 等 2023 年发表于 Frontiers in Psychology 的论文原页，2.3 节描述实验流程，Figure 1 展示 12 种瓷砖刺激图。">
+                  <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/paper-chen-stimuli-page.webp" width="760" height="1074" loading="lazy" alt="Chen 等 2023 年发表于 Frontiers in Psychology 的论文原页，2.3 节描述实验流程，Figure 1 展示 12 种瓷砖刺激图。">
                 </div>
                 <figcaption><span>原页 · 2.3 节</span><strong>Chen et al., 2023</strong><small>DOI 10.3389/fpsyg.2023.1139687</small></figcaption>
               </figure>
               <figure class="research-sheet" data-research-sheet="verify" hidden>
                 <div class="research-sheet-mat">
-                  <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/chen-table1-excerpt.webp" width="520" height="638" loading="lazy" alt="Chen 等 2023 年论文 Table 1 局部原表，列出图案、明度、色系三组因素的主观偏好评分均值：有图案 4.458、无图案 5.042，浅色 6.075、中色 4.638、深色 3.537，中性色 4.342、暖色 5.158。">
+                  <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/chen-table1-excerpt.webp" width="520" height="638" loading="lazy" alt="Chen 等 2023 年论文 Table 1 局部原表，列出图案、明度、色系三组因素的主观偏好评分均值：有图案 4.458、无图案 5.042，浅色 6.075、中色 4.638、深色 3.537，中性色 4.342、暖色 5.158。">
                 </div>
                 <figcaption><span>原表 · Table 1 节选</span><strong>Chen et al., 2023</strong><small>DOI 10.3389/fpsyg.2023.1139687</small></figcaption>
               </figure>
@@ -829,8 +851,8 @@
     </section>
 
     <section class="story-screen process-screen process-structure" id="process-structure" data-story-section="process-structure" aria-labelledby="processStructureTitle">
-      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
+      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
       <div class="screen-shell process-shell">
         <div class="structure-layout" data-process-structure data-active-branch="warm" style="--branch-color:#855635">
           <div class="structure-intro">
@@ -888,8 +910,8 @@
     </section>
 
     <section class="story-screen process-screen process-calibration" id="process-calibration" data-story-section="process-calibration" aria-labelledby="processCalibrationTitle">
-      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
       <div class="screen-shell process-shell">
         <header class="process-heading">
           <div>
@@ -1041,8 +1063,8 @@
     </section>
 
     <section class="story-screen process-screen process-visual" id="process-visual" data-story-section="process-visual" aria-labelledby="processVisualTitle">
-      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
+      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-b.png" alt=""></div>
       <div class="screen-shell process-shell">
         <header class="process-heading">
           <div>
@@ -1056,9 +1078,9 @@
           <div class="compare-column">
             <div class="process-compare" data-process-compare style="--compare-pos:50%">
               <div class="compare-stage">
-                <img class="compare-img" src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" width="2300" height="3257" loading="lazy" alt="现代应用篇蓝底终稿海报：冷蓝与淡紫纸面上，以陶瓷万象应用图为中心，下方排列瓷砖评分与展厅触摸行为两幅研究图。">
+                <img class="compare-img" src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" width="2300" height="3257" loading="lazy" alt="现代应用篇蓝底终稿海报：冷蓝与淡紫纸面上，以陶瓷万象应用图为中心，下方排列瓷砖评分与展厅触摸行为两幅研究图。">
                 <div class="compare-warm-layer" aria-hidden="true">
-                  <img class="compare-img" src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/warm-poster-early.webp" width="1200" height="1700" loading="lazy" alt="">
+                  <img class="compare-img" src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/warm-poster-early.webp" width="1200" height="1700" loading="lazy" alt="">
                 </div>
                 <span class="compare-divider" aria-hidden="true"><i></i></span>
                 <span class="compare-tag compare-tag-warm">暖金 · 青绿初稿</span>
@@ -1082,9 +1104,9 @@
                 <h3>底纹先退半步</h3>
                 <p>从「03祥云仙鹤与底纹」里取纸面、仙鹤与流云：暖稿让纹样铺满背景，终稿把它们退到页边和留白，轻轻托住蓝色主图。</p>
                 <div class="motif-strip" aria-label="取自祥云仙鹤与底纹素材的纸面、仙鹤与流云">
-                  <figure><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/motif-background.webp" width="560" height="792" loading="lazy" alt="暖金与青绿交织的祥云仙鹤底纹"><figcaption>底纹</figcaption></figure>
-                  <figure><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/motif-crane.webp" width="560" height="276" loading="lazy" alt="金色仙鹤纹样"><figcaption>仙鹤</figcaption></figure>
-                  <figure><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/motif-cloud.webp" width="560" height="222" loading="lazy" alt="淡金色流云纹样"><figcaption>流云</figcaption></figure>
+                  <figure><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/motif-background.webp" width="560" height="792" loading="lazy" alt="暖金与青绿交织的祥云仙鹤底纹"><figcaption>底纹</figcaption></figure>
+                  <figure><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/motif-crane.webp" width="560" height="276" loading="lazy" alt="金色仙鹤纹样"><figcaption>仙鹤</figcaption></figure>
+                  <figure><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/motif-cloud.webp" width="560" height="222" loading="lazy" alt="淡金色流云纹样"><figcaption>流云</figcaption></figure>
                 </div>
               </div>
             </article>
@@ -1117,15 +1139,15 @@
               </header>
               <div class="group-grammar-strip">
                 <figure>
-                  <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/group-material-map.webp" width="1400" height="617" loading="lazy" alt="材质篇局部：中国陶瓷材质地域分布图，彩色产区地图周围环绕代表陶瓷器物。">
+                  <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/group-material-map.webp" width="1400" height="617" loading="lazy" alt="材质篇局部：中国陶瓷材质地域分布图，彩色产区地图周围环绕代表陶瓷器物。">
                   <figcaption><b>材质篇</b><small>产地与原料分布</small></figcaption>
                 </figure>
                 <figure>
-                  <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/group-color-vessels.webp" width="1400" height="569" loading="lazy" alt="色彩篇局部：历代陶瓷器型与对应瓷色切片组成的色带。">
+                  <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/group-color-vessels.webp" width="1400" height="569" loading="lazy" alt="色彩篇局部：历代陶瓷器型与对应瓷色切片组成的色带。">
                   <figcaption><b>色彩篇</b><small>历代器型与瓷色</small></figcaption>
                 </figure>
                 <figure>
-                  <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/group-intro-craft.webp" width="1400" height="515" loading="lazy" alt="总体介绍篇局部：淘泥、练泥等陶瓷工序的圆形白描插画。">
+                  <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/group-intro-craft.webp" width="1400" height="515" loading="lazy" alt="总体介绍篇局部：淘泥、练泥等陶瓷工序的圆形白描插画。">
                   <figcaption><b>总体介绍篇</b><small>七道工序插画</small></figcaption>
                 </figure>
               </div>
@@ -1136,20 +1158,20 @@
     </section>
 
     <section class="story-screen process-screen process-final" id="process-final" data-story-section="process-final" aria-labelledby="processFinalTitle">
-      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
-      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
+      <div class="screen-decor process-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor process-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-c.png" alt=""></div>
       <div class="screen-shell process-shell">
         <div class="final-layout">
           <div class="final-gallery" aria-label="暖金初稿与蓝底终稿海报">
             <figure class="final-poster final-poster-warm">
               <div class="final-poster-frame">
-                <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/warm-poster-early.webp" width="1200" height="1700" loading="lazy" alt="现代应用篇暖金与青绿初稿海报，纸面以暖色祥云仙鹤底纹铺满。">
+                <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/process/warm-poster-early.webp" width="1200" height="1700" loading="lazy" alt="现代应用篇暖金与青绿初稿海报，纸面以暖色祥云仙鹤底纹铺满。">
               </div>
               <figcaption><span>初稿 · 01</span><strong>暖金 · 青绿</strong><small>纹样铺底，色彩偏暖</small></figcaption>
             </figure>
             <figure class="final-poster final-poster-blue">
               <div class="final-poster-frame">
-                <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" width="2300" height="3257" loading="lazy" alt="现代应用篇蓝底终稿海报，冷蓝与淡紫纸面，底纹退到页边，主图与研究图层级清晰。">
+                <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.webp?v=20261220b" width="2300" height="3257" loading="lazy" alt="现代应用篇蓝底终稿海报，冷蓝与淡紫纸面，底纹退到页边，主图与研究图层级清晰。">
               </div>
               <figcaption><span>终稿 · 02</span><strong>蓝底 · 青蓝</strong><small>留白、冷色、信息分级</small></figcaption>
             </figure>
@@ -1178,7 +1200,7 @@
               </a>
               <a class="btn btn-ghost" href="atlas.html">进入五维图鉴</a>
               <a class="inline-link" href="data.html">查阅数据研究</a>
-              <a class="inline-link" href="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.jpg?v=20261220b" target="_blank" rel="noopener">打开蓝底原稿</a>
+              <a class="inline-link" href="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/poster-blue-hero.jpg?v=20261220b" target="_blank" rel="noopener">打开蓝底原稿</a>
             </div>
           </div>
         </div>
@@ -1186,9 +1208,9 @@
     </section>
 
     <section class="story-screen poster-summary-screen poster-finale" id="poster-finale" data-story-section="poster-finale" aria-labelledby="posterFinaleTitle">
-      <div class="screen-decor poster-finale-decor poster-finale-decor-cloud" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
-      <div class="screen-decor poster-finale-decor poster-finale-decor-peony" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/peony.png" alt=""></div>
-      <div class="screen-decor poster-finale-decor poster-finale-decor-crane" aria-hidden="true"><img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
+      <div class="screen-decor poster-finale-decor poster-finale-decor-cloud" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/cloud-a.png" alt=""></div>
+      <div class="screen-decor poster-finale-decor poster-finale-decor-peony" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/peony.png" alt=""></div>
+      <div class="screen-decor poster-finale-decor poster-finale-decor-crane" aria-hidden="true"><img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/patterns/crane-teal.png" alt=""></div>
       <div class="screen-shell poster-summary-shell poster-finale-shell">
         <header class="poster-summary-heading poster-finale-heading">
           <div class="poster-summary-title">
@@ -1208,7 +1230,7 @@
                 <a class="poster-card-link" href="#partner-showcase" data-goto-section="partner-showcase" data-partner-target="s1" aria-label="总体介绍篇终稿，进入组员交互篇总体介绍章节">
                   <span class="poster-card-heading"><span class="poster-card-number">01</span><span class="poster-card-source">组员交互版</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/01-introduction.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="总体介绍篇终稿海报：以七道古法工序为主轴，并附陶瓷成分性能桑基图与雷达图。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/01-introduction.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="总体介绍篇终稿海报：以七道古法工序为主轴，并附陶瓷成分性能桑基图与雷达图。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -1222,7 +1244,7 @@
                 <a class="poster-card-link" href="#partner-showcase" data-goto-section="partner-showcase" data-partner-target="s7" aria-label="色彩篇终稿，进入组员交互篇色彩章节">
                   <span class="poster-card-heading"><span class="poster-card-number">02</span><span class="poster-card-source">组员交互版</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/02-color.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="色彩篇终稿海报：以十四朝代表器型、历代瓷色图、器物数量气泡图与色彩弦图呈现馆藏瓷色。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/02-color.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="色彩篇终稿海报：以十四朝代表器型、历代瓷色图、器物数量气泡图与色彩弦图呈现馆藏瓷色。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -1236,7 +1258,7 @@
                 <a class="poster-card-link" href="#partner-showcase" data-goto-section="partner-showcase" data-partner-target="s12" aria-label="材质篇终稿，进入组员交互篇材质章节">
                   <span class="poster-card-heading"><span class="poster-card-number">03</span><span class="poster-card-source">组员交互版</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/03-material.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="材质篇终稿海报：中国陶瓷材质地域分布图、四大原料关联图、烧成关系图与材料表面特征桑基图。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/03-material.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="材质篇终稿海报：中国陶瓷材质地域分布图、四大原料关联图、烧成关系图与材料表面特征桑基图。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -1250,7 +1272,7 @@
                 <a class="poster-card-link" href="#surface-poster" data-goto-section="surface-poster" aria-label="表面处理篇终稿，进入本站拆读">
                   <span class="poster-card-heading"><span class="poster-card-number">04</span><span class="poster-card-source">站内拆读</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/04-surface.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="表面处理篇终稿海报：一器千层工艺图、百工成纹矩阵、制釉原料构成与陶瓷工序耗电。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/04-surface.webp?v=20261220b" width="1200" height="1698" decoding="async" alt="表面处理篇终稿海报：一器千层工艺图、百工成纹矩阵、制釉原料构成与陶瓷工序耗电。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -1264,7 +1286,7 @@
                 <a class="poster-card-link" href="#poster" data-goto-section="poster" aria-label="现代应用篇终稿，进入本站拆读">
                   <span class="poster-card-heading"><span class="poster-card-number">05</span><span class="poster-card-source">站内拆读</span></span>
                   <span class="poster-card-poster">
-                    <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/05-application.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="现代应用篇终稿海报：景德镇文创小件风格偏好、陶瓷万象应用图、瓷砖外观评分与展厅触摸行为。">
+                    <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/posters/final/05-application.webp?v=20261220b" width="1200" height="1700" decoding="async" alt="现代应用篇终稿海报：景德镇文创小件风格偏好、陶瓷万象应用图、瓷砖外观评分与展厅触摸行为。">
                     <span class="poster-card-sheen" aria-hidden="true"></span>
                   </span>
                   <span class="poster-card-meta">
@@ -1321,7 +1343,7 @@
       </div>
       <div class="surface-dialog-body">
         <figure class="surface-modal-figure">
-          <img src="https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/touch-original.webp" width="2400" height="1014" alt="蓝底海报展厅触摸行为原始图版">
+          <img src="https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/poster-final/touch-original.webp" width="2400" height="1014" alt="蓝底海报展厅触摸行为原始图版">
           <span class="modal-row-focus" id="modalRowFocus" aria-hidden="true"></span>
         </figure>
         <div class="surface-detail">

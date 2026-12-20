@@ -16,7 +16,7 @@
   ].join(",");
 
   const eraLabel = (era) => (era === "ancient" ? "古代对照" : "现代");
-  const caseImage = (id) => `https://testingcf.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/cases/case-${encodeURIComponent(id)}.png`;
+  const caseImage = (id) => `https://gcore.jsdelivr.net/gh/yanglinching/ceramic-cmif@ebf25ae/assets/cases/case-${encodeURIComponent(id)}.png`;
 
   function escapeHTML(value) {
     return String(value ?? "")
