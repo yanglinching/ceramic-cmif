@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="瓷韵千年五维图鉴：以肌理、素面、彩饰、几何、新构为观察坐标，按主维度、年代、研究语境与关键词浏览 46 组陶瓷相关图像。">
+  <meta name="theme-color" content="#eef5ff">
+  <title>五维图鉴｜瓷韵千年 · 陶瓷 CMF</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/editorial.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/editorial.js" defer></script>
+  <script src="assets/editorial-subpages.js" defer></script>
+</head>
+<body class="page-subpage page-atlas" data-page="atlas">
+  <a class="skip-link" href="#atlasMain">跳到器物图鉴</a>
+  <div class="ambient-edge" aria-hidden="true"></div>
+  <audio class="site-bgm" id="siteMusic" preload="metadata" loop playsinline aria-hidden="true">
+    <source src="assets/audio/ceramic-bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html#poster" aria-label="瓷韵千年应用篇">
+        <span class="brand-seal" aria-hidden="true">瓷</span>
+        <span class="brand-copy">
+          <strong>瓷韵千年</strong>
+          <small>陶瓷 CMF 信息可视化</small>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="index.html#poster">现代应用篇</a>
+        <a href="atlas.html" aria-current="page">五维图鉴</a>
+        <a href="data.html">数据研究</a>
+        <a href="assets/poster-final/poster-blue-hero.jpg" target="_blank" rel="noopener">蓝底原稿</a>
+      </nav>
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">
+        <span class="music-toggle-bars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
+        </span>
+        <span class="music-toggle-label">开启</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="移动端导航">
+      <a href="index.html#poster">现代应用篇</a>
+      <a href="atlas.html">五维图鉴</a>
+      <a href="data.html">数据研究</a>
+      <a href="assets/poster-final/poster-blue-hero.jpg" target="_blank" rel="noopener">蓝底原稿</a>
+    </nav>
+  </div>
+
+  <main class="subpage-main" id="main">
+    <section class="subpage-hero" aria-labelledby="atlasTitle">
+      <div class="subpage-ornament" style="top:24px;right:4%;width:260px" aria-hidden="true"><img src="assets/patterns/cloud-c.png" alt=""></div>
+      <div class="subpage-ornament" style="right:17%;bottom:-34px;width:220px" aria-hidden="true"><img src="assets/patterns/crane-teal.png" alt=""></div>
+      <div class="subpage-shell">
+        <nav class="breadcrumbs" aria-label="面包屑导航">
+          <a href="index.html#poster">现代应用篇</a>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span>五维图鉴</span>
+        </nav>
+        <div class="subpage-hero-grid" style="margin-top:18px">
+          <div>
+            <h1 class="subpage-title" id="atlasTitle">五维<em>图鉴</em></h1>
+            <p class="subpage-lead">把 46 组图像放回同一套观察坐标。沿着肌理、素面、彩饰、几何、新构五条线索，比较现代案例与古代对照，或直接搜索器物名、子枝与材质关键词。</p>
+          </div>
+          <p class="subpage-note"><strong>这不是行业标准分类。</strong> 五维用于本次项目的比较与叙述。每张卡片标出主维度，进入单件说明后可继续阅读次维度、研究语境、图版来源与读图边界。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="atlas-toolbar-wrap">
+      <div class="subpage-shell atlas-toolbar">
+        <div class="dimension-filters" id="dimensionFilters" role="group" aria-label="按五维主维度筛选"></div>
+        <div class="atlas-tools">
+          <div class="era-toggle" id="eraToggle" role="group" aria-label="按年代坐标筛选">
+            <button class="era-btn is-active" type="button" data-era="all" aria-pressed="true">全部</button>
+            <button class="era-btn" type="button" data-era="modern" aria-pressed="false">现代</button>
+            <button class="era-btn" type="button" data-era="ancient" aria-pressed="false">古代对照</button>
+          </div>
+          <label class="atlas-search">
+            <span class="sr-only">搜索器物、子枝或关键词</span>
+            <input id="atlasSearch" type="search" autocomplete="off" placeholder="搜索器物、子枝或关键词">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <section class="atlas-main" id="atlasMain" aria-label="器物图像列表">
+      <div class="subpage-shell">
+        <div class="atlas-summary">
+          <p class="atlas-count" id="atlasCount" aria-live="polite">正在整理图鉴…</p>
+          <p class="atlas-note" id="atlasNote">当前展示全部案例。</p>
+        </div>
+        <div class="atlas-grid" id="atlasGrid"></div>
+        <div class="atlas-empty" id="atlasEmpty">
+          <p>没有找到同时满足这些条件的器物。</p>
+          <button class="btn btn-primary btn-small" id="atlasReset" type="button">清空筛选</button>
+        </div>
+        <noscript><p class="subpage-note">图鉴筛选与器物卡片需要启用 JavaScript 才能显示。</p></noscript>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

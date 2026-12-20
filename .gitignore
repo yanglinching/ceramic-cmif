@@ -1,0 +1,5 @@
+.shots/
+.codex-artifacts/
+.DS_Store
+Thumbs.db
+*.log

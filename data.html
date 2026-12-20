@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="瓷韵千年数据研究：保留蓝底应用篇海报的风格偏好、瓷砖外观评分与展厅触摸行为原始图版和统计口径，并附不属海报的空腔结构观察。">
+  <meta name="theme-color" content="#eef5ff">
+  <title>数据研究｜瓷韵千年 · 陶瓷 CMF</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/editorial.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/editorial.js" defer></script>
+  <script src="assets/editorial-subpages.js" defer></script>
+</head>
+<body class="page-subpage page-data" data-page="data">
+  <a class="skip-link" href="#main">跳到数据研究</a>
+  <div class="ambient-edge" aria-hidden="true"></div>
+  <audio class="site-bgm" id="siteMusic" preload="metadata" loop playsinline aria-hidden="true">
+    <source src="assets/audio/ceramic-bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html#poster" aria-label="瓷韵千年应用篇">
+        <span class="brand-seal" aria-hidden="true">瓷</span>
+        <span class="brand-copy">
+          <strong>瓷韵千年</strong>
+          <small>陶瓷 CMF 信息可视化</small>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="index.html#poster">现代应用篇</a>
+        <a href="atlas.html">五维图鉴</a>
+        <a href="data.html" aria-current="page">数据研究</a>
+        <a href="assets/poster-final/poster-blue-hero.jpg" target="_blank" rel="noopener">蓝底原稿</a>
+      </nav>
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">
+        <span class="music-toggle-bars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/></svg>
+        </span>
+        <span class="music-toggle-label">开启</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="移动端导航">
+      <a href="index.html#poster">现代应用篇</a>
+      <a href="atlas.html">五维图鉴</a>
+      <a href="data.html">数据研究</a>
+      <a href="assets/poster-final/poster-blue-hero.jpg" target="_blank" rel="noopener">蓝底原稿</a>
+    </nav>
+  </div>
+
+  <main class="subpage-main data-page" id="main">
+    <section class="subpage-hero" aria-labelledby="dataTitle">
+      <div class="subpage-ornament" style="right:5%;top:34px;width:258px" aria-hidden="true"><img src="assets/patterns/cloud-a.png" alt=""></div>
+      <div class="subpage-ornament" style="left:3%;bottom:-48px;width:245px" aria-hidden="true"><img src="assets/patterns/crane-teal.png" alt=""></div>
+      <div class="subpage-shell">
+        <nav class="breadcrumbs" aria-label="面包屑导航">
+          <a href="index.html#poster">现代应用篇</a>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span>数据研究</span>
+        </nav>
+        <div class="subpage-hero-grid" style="margin-top:18px">
+          <div>
+            <h1 class="subpage-title" id="dataTitle">先看口径，<br>再读<em>数字。</em></h1>
+            <p class="subpage-lead">风格词如何并列、空腔在做什么、外观特征相差多少、手在哪些表面停留更久。四组材料并排展开，却来自不同语境，不能拼成一张“消费者结论”。</p>
+          </div>
+          <p class="subpage-note"><strong>三组来自蓝底海报，一组为结构补充。</strong> 风格偏好、瓷砖外观评分与展厅触摸行为均保留海报原始图版与报告口径；空腔结构不属蓝底海报，仅作独立案例的文字观察。</p>
+        </div>
+        <nav class="data-index" aria-label="数据章节" style="margin-top:26px">
+          <a href="#style"><span>01 / 海报 · 风格偏好</span><strong>五项报告值</strong></a>
+          <a href="#cavity"><span>02 / 补充 · 不属海报</span><strong>三种空腔任务</strong></a>
+          <a href="#scores"><span>03 / 海报 · 外观评分</span><strong>瓷砖特征评分</strong></a>
+          <a href="#touch"><span>04 / 海报 · 触摸行为</span><strong>展厅接触时长</strong></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="study-section" id="style" aria-labelledby="styleStudyTitle" style="--study-color:#2f67c8">
+      <div class="subpage-shell">
+        <div class="study-head">
+          <div>
+            <span class="study-number">研究 01 / 蓝底海报 · 风格偏好</span>
+            <h2 class="study-title" id="styleStudyTitle">五种风格词，<br>为什么相加超过 100%？</h2>
+          </div>
+          <p class="study-question">景德镇文创小件，怎么被喜欢？
+            <span>Guo &amp; Zhao（2018）图 2 报告了五项风格偏好值。它们可以并列比较，却不是互斥市场份额；本页保留原始排序与数值，不归一化、不推算人数。</span>
+          </p>
+        </div>
+
+        <figure class="study-plate">
+          <img src="assets/poster-final/style-original.webp" width="2400" height="816" alt="蓝底海报原始气泡图：时尚个性 57.14%、简约 46.43%、复古 35.71%、山水田园 25.00%、其他 3.57%。" decoding="async">
+          <button class="plate-zoom" type="button" data-zoom-src="assets/poster-final/style-original.webp" data-zoom-title="景德镇文创小件 · 风格偏好原始图版" aria-label="放大查看风格偏好原始图版">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          </button>
+        </figure>
+
+        <div class="value-ledger" aria-label="五项风格偏好报告值">
+          <div class="value-ledger-item" style="--item-color:#2f67c8"><span>时尚个性</span><strong>57.14%</strong></div>
+          <div class="value-ledger-item" style="--item-color:#438fd0"><span>简约</span><strong>46.43%</strong></div>
+          <div class="value-ledger-item" style="--item-color:#7074ce"><span>复古</span><strong>35.71%</strong></div>
+          <div class="value-ledger-item" style="--item-color:#4b9cc1"><span>山水田园</span><strong>25.00%</strong></div>
+          <div class="value-ledger-item" style="--item-color:#9b87c9"><span>其他</span><strong>3.57%</strong></div>
+        </div>
+        <div class="value-total">
+          <strong>167.85%</strong>
+          <span>五项报告值合计。原文没有充分交代可相加的排他分母，因此不把超过 100% 的结果强行压回 100%，也不把它改写为总体人群占比。</span>
+        </div>
+        <p class="study-boundary">读法边界：五项为可并列比较的报告值，并非互斥构成。气泡面积只用于帮助排序，不表示总体构成；不归一化、不反推人数、不推算市场份额。</p>
+        <p class="study-source">来源：Guo &amp; Zhao (2018)，图 2，印刷页 129。DOI：<a href="https://doi.org/10.2991/icmcs-18.2018.25" target="_blank" rel="noopener">10.2991/icmcs-18.2018.25</a></p>
+      </div>
+    </section>
+
+    <section class="study-section" id="cavity" aria-labelledby="cavityStudyTitle" style="--study-color:#5b7fa4">
+      <div class="subpage-shell">
+        <div class="study-head">
+          <div>
+            <span class="study-number">研究 02 / 结构补充 · 不属蓝底海报</span>
+            <h2 class="study-title" id="cavityStudyTitle">三种空腔，<br>三种不同的任务。</h2>
+          </div>
+          <p class="study-question">同样是“空腔”，它究竟在替器物做什么？
+            <span>盛水、导水、减重。把三个独立案例并置，是为了比较结构任务，而不是拼成一条工艺演进线、同型号对照或技术路线图。本组不属蓝底应用篇海报。</span>
+          </p>
+        </div>
+
+        <div class="cavity-ledger" aria-label="三个独立空腔结构案例">
+          <article class="cavity-note">
+            <span>独立案例 01 · 盛水</span>
+            <strong>MEISSEN</strong>
+            <h3>注浆杯 · 连续杯壁与杯腔</h3>
+            <p>注浆成形让杯体获得连续杯壁与内部杯腔，空腔首先服务于盛装。把手、口沿与器身轮廓围绕盛水这一任务组织。</p>
+          </article>
+          <article class="cavity-note">
+            <span>独立案例 02 · 导水</span>
+            <strong>GSI Pura</strong>
+            <h3>Ø42 / 882811 · 盆腔形态参考</h3>
+            <p>仅作带宽盆腔引导水流的形态参考。该编号与 SACMI ADM 生产之间没有资料可建立对应关系，本页不作此推断。</p>
+          </article>
+          <article class="cavity-note">
+            <span>独立案例 03 · 减重概念</span>
+            <strong>TOTO</strong>
+            <h3>薄壁中空展品 · 结构概念</h3>
+            <p>薄壁与中空形态被用于说明减重概念。此处只按展品资料作文字观察，不绘制造型剖面，也不移用同页 SiSiC 样品的数值。</p>
+          </article>
+        </div>
+
+        <p class="study-boundary">读法边界：三案彼此独立，不属蓝底海报，不是时间线、工艺链或同型号对照。GSI 资料仅支持盆腔导水形态的讨论，不能据此认定 882811 由 SACMI ADM 生产；TOTO 仅作减重概念的文字说明，其同页 SiSiC 数值不可移用。</p>
+        <p class="study-source">来源：<a href="https://www.meissen.com/net/momentodetail/from-mine-to-mug" target="_blank" rel="noopener">MEISSEN「From Mine to Mug」工艺记录</a>；SACMI GSI / Pura 资料；<a href="https://jp.toto.com/assets/files/NR20241003.pdf" target="_blank" rel="noopener">TOTO 2024 展品说明 PDF</a>。</p>
+      </div>
+    </section>
+
+    <section class="study-section" id="scores" aria-labelledby="scoresStudyTitle" style="--study-color:#656ac8">
+      <div class="subpage-shell">
+        <div class="study-head">
+          <div>
+            <span class="study-number">研究 03 / 蓝底海报 · 外观评分</span>
+            <h2 class="study-title" id="scoresStudyTitle">同一块砖，<br>换个特征会得几分？</h2>
+          </div>
+          <p class="study-question">把明度、色系、图案拆开，评分会怎么变化？
+            <span>20 名本科生对室内地砖图片进行 1–9 分评分。海报比较三组实验条件下的均值；这里只复现报告结果，不外推消费者总体，也不推断特征组合后的得分。</span>
+          </p>
+        </div>
+
+        <figure class="study-plate">
+          <img src="assets/poster-final/scores-original.webp" width="2400" height="991" alt="蓝底海报原始瓷砖外观评分图：明度深3.537、中4.638、浅6.075；色系中性4.342、暖色5.158；图案有图案4.458、无图案5.042。" loading="lazy" decoding="async">
+          <button class="plate-zoom" type="button" data-zoom-src="assets/poster-final/scores-original.webp" data-zoom-title="瓷砖外观特征与偏好评分 · 原始图版" aria-label="放大查看外观评分原始图版">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          </button>
+        </figure>
+
+        <div class="score-ledger" aria-label="三组外观特征均值">
+          <article class="score-block">
+            <h3>明度</h3>
+            <div class="score-block-row"><span>深</span><strong>3.537</strong></div>
+            <div class="score-block-row"><span>中</span><strong>4.638</strong></div>
+            <div class="score-block-row"><span>浅</span><strong>6.075</strong></div>
+            <p>浅色比深色平均高 2.538 分</p>
+          </article>
+          <article class="score-block">
+            <h3>色系</h3>
+            <div class="score-block-row"><span>中性</span><strong>4.342</strong></div>
+            <div class="score-block-row"><span>暖色</span><strong>5.158</strong></div>
+            <p>暖色比中性色平均高 0.816 分</p>
+          </article>
+          <article class="score-block">
+            <h3>图案</h3>
+            <div class="score-block-row"><span>有图案</span><strong>4.458</strong></div>
+            <div class="score-block-row"><span>无图案</span><strong>5.042</strong></div>
+            <p>无图案比有图案平均高 0.584 分</p>
+          </article>
+        </div>
+
+        <p class="study-boundary">读法边界：这些均值只描述本次实验条件下、该组图片的评分。不能外推到景德镇消费者或整体市场，不能推导特征组合后的综合得分，也不能代表真实购买选择；本页不补做显著性检验或因果推断。</p>
+        <p class="study-source">来源：Chen et al. (2023)。DOI：<a href="https://doi.org/10.3389/fpsyg.2023.1139687" target="_blank" rel="noopener">10.3389/fpsyg.2023.1139687</a></p>
+      </div>
+    </section>
+
+    <section class="study-section" id="touch" aria-labelledby="touchStudyTitle" style="--study-color:#2b6b9e">
+      <div class="subpage-shell">
+        <div class="study-head">
+          <div>
+            <span class="study-number">研究 04 / 蓝底海报 · 触摸行为</span>
+            <h2 class="study-title" id="touchStudyTitle">展厅里，手在哪些表面停留更久？</h2>
+          </div>
+          <p class="study-question">5 位建筑专业人士、201 次触摸、807 秒停留，能说明什么？
+            <span>研究在巴西圣卡塔琳娜州的一家展厅记录六类陶瓷饰面的触摸行为。它是一次探索性现场观察，不是喜好率、购买意愿或市场需求调查。</span>
+          </p>
+        </div>
+
+        <figure class="study-plate">
+          <img src="assets/poster-final/touch-original.webp" width="2400" height="1014" alt="蓝底海报原始展厅触摸行为图：自然纹理面326秒96次40.4%、缎面166秒35次20.6%、哑光面123秒25次15.2%、亮面81秒18次10.0%、粗糙面67秒16次8.3%、抛光面44秒11次5.5%。" loading="lazy" decoding="async">
+          <button class="plate-zoom" type="button" data-zoom-src="assets/poster-final/touch-original.webp" data-zoom-title="瓷砖展厅中的触摸行为 · 原始图版" aria-label="放大查看触摸行为原始图版">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          </button>
+        </figure>
+
+        <div class="touch-ledger" role="table" aria-label="六类陶瓷饰面的现场触摸记录">
+          <div class="touch-ledger-row is-head" role="row">
+            <span role="columnheader">饰面</span><span role="columnheader">累计接触 / 秒</span><span role="columnheader">触摸 / 次</span><span role="columnheader">时长占比</span><span role="columnheader">秒 / 次</span>
+          </div>
+          <div class="touch-ledger-row" role="row"><span role="cell">自然纹理饰面</span><span role="cell"><strong>326</strong></span><span role="cell"><strong>96</strong></span><span role="cell"><strong>40.4%</strong></span><span role="cell"><strong>3.40</strong></span></div>
+          <div class="touch-ledger-row" role="row"><span role="cell">缎面</span><span role="cell"><strong>166</strong></span><span role="cell"><strong>35</strong></span><span role="cell"><strong>20.6%</strong></span><span role="cell"><strong>4.74</strong></span></div>
+          <div class="touch-ledger-row" role="row"><span role="cell">哑光面</span><span role="cell"><strong>123</strong></span><span role="cell"><strong>25</strong></span><span role="cell"><strong>15.2%</strong></span><span role="cell"><strong>4.92</strong></span></div>
+          <div class="touch-ledger-row" role="row"><span role="cell">亮面</span><span role="cell"><strong>81</strong></span><span role="cell"><strong>18</strong></span><span role="cell"><strong>10.0%</strong></span><span role="cell"><strong>4.50</strong></span></div>
+          <div class="touch-ledger-row" role="row"><span role="cell">粗糙面</span><span role="cell"><strong>67</strong></span><span role="cell"><strong>16</strong></span><span role="cell"><strong>8.3%</strong></span><span role="cell"><strong>4.19</strong></span></div>
+          <div class="touch-ledger-row" role="row"><span role="cell">抛光面</span><span role="cell"><strong>44</strong></span><span role="cell"><strong>11</strong></span><span role="cell"><strong>5.5%</strong></span><span role="cell"><strong>4.00</strong></span></div>
+        </div>
+
+        <p class="study-boundary">读法边界：5 位建筑专业人士、单一展厅、201 次触摸、807 秒，属于探索性观察。累计接触时长与触摸次数只描述本次现场行为，不等于喜好率、购买意愿、市场需求，也不据此推断因果关系。</p>
+        <p class="study-source">来源：Vieira (2021)。DOI：<a href="https://doi.org/10.1590/1806-9649.2020v28e5013" target="_blank" rel="noopener">10.1590/1806-9649.2020v28e5013</a></p>
+      </div>
+    </section>
+
+    <section class="sources-section" aria-labelledby="sourcesTitle">
+      <div class="subpage-shell">
+        <h2 id="sourcesTitle">数字从哪里来，边界到哪里止。</h2>
+        <div class="sources-grid">
+          <article class="source-item">
+            <span>01 / 蓝底海报 · 风格偏好</span>
+            <h3>Guo &amp; Zhao (2018)</h3>
+            <p>五项风格偏好报告值取自图 2、印刷页 129。合计 167.85%；分母与选项关系未充分交代，本页不归一化、不推人数。</p>
+            <a href="https://doi.org/10.2991/icmcs-18.2018.25" target="_blank" rel="noopener">DOI 10.2991/icmcs-18.2018.25</a>
+          </article>
+          <article class="source-item">
+            <span>02 / 结构补充 · 不属蓝底海报</span>
+            <h3>MEISSEN · GSI · TOTO</h3>
+            <p>MEISSEN 注浆杯说明杯腔盛水；GSI Pura 仅作盆腔导水形态参考；TOTO 薄壁中空展品只作减重概念的文字观察，不移用同页 SiSiC 数值。</p>
+            <a href="https://www.meissen.com/net/momentodetail/from-mine-to-mug" target="_blank" rel="noopener">MEISSEN 工艺记录</a>
+          </article>
+          <article class="source-item">
+            <span>03 / 蓝底海报 · 外观评分</span>
+            <h3>Chen et al. (2023)</h3>
+            <p>20 名本科生，1–9 分评分。展示明度、色系与图案三组实验条件下的均值，不外推消费者总体，不推断组合结果或显著性。</p>
+            <a href="https://doi.org/10.3389/fpsyg.2023.1139687" target="_blank" rel="noopener">DOI 10.3389/fpsyg.2023.1139687</a>
+          </article>
+          <article class="source-item">
+            <span>04 / 蓝底海报 · 触摸行为</span>
+            <h3>Vieira (2021)</h3>
+            <p>巴西圣卡塔琳娜州单一展厅、5 位建筑专业人士、6 类饰面、201 次触摸、807 秒。触摸行为不等于喜好率。</p>
+            <a href="https://doi.org/10.1590/1806-9649.2020v28e5013" target="_blank" rel="noopener">DOI 10.1590/1806-9649.2020v28e5013</a>
+          </article>
+        </div>
+        <div class="method-note">
+          <strong>项目口径说明</strong>
+          <p>本页所有百分比、均值与时长均按原始报告口径呈现，不补造缺失分母、显著性结论或因果关系。风格报告值不作归一化；外观评分只描述图片实验；触摸数据只描述现场行为；空腔三例只作文字结构观察。应用主图与图鉴中的五维是本次项目的观察坐标，并非行业标准分类。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="plateLightbox" aria-hidden="true">
+    <div class="modal-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" tabindex="-1">
+      <div class="lightbox-head">
+        <h2 id="lightboxTitle">原始图版</h2>
+        <button class="modal-close" type="button" data-lightbox-close aria-label="关闭放大图版">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-body"><img id="lightboxImage" alt=""></div>
+    </div>
+  </div>
+</body>
+</html>
